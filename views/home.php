@@ -120,10 +120,11 @@
                     </thead>
                     <tbody>
                         <?php foreach ($topPlayers as $position => $player): ?>
-                        <tr data-position="<?php echo $position + 1; ?>º">
-                            <td data-label="Jogador"><?php echo htmlspecialchars($player['user_name']); ?></td>
-                            <td data-label="Prêmio">R$ <?php echo number_format($player['score'], 2, ',', '.'); ?></td>
-                            <td data-label="Data"><?php echo date('d/m/Y', strtotime($player['created_at'])); ?></td>
+                        <tr>
+                            <td><?php echo $position + 1; ?>º</td>
+                            <td><?php echo htmlspecialchars($player['user_name']); ?></td>
+                            <td>R$ <?php echo number_format($player['score'], 2, ',', '.'); ?></td>
+                            <td><?php echo date('d/m/Y', strtotime($player['created_at'])); ?></td>
                         </tr>
                         <?php endforeach; ?>
                     </tbody>
