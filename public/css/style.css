@@ -1518,6 +1518,7 @@ body.game-page .answer::before {
     background: linear-gradient(180deg, #466dff 0%, #3058ed 100%);
     clip-path: polygon(45% 100%, 45% 0, 100% 100%);
     border: none;
+    box-shadow: none;
 }
 
 body.game-page .answer::after {
