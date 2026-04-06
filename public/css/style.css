@@ -320,6 +320,7 @@ footer .container {
     margin: 0 auto;
     padding: 0 4rem;
     position: relative;
+    overflow: visible;
 }
 
 .answer {
@@ -1241,7 +1242,7 @@ body.game-page header .container {
 
 body.game-page .game-container {
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     min-height: 900px;
     padding: 2.25rem 2.75rem 2.5rem;
     background: linear-gradient(180deg, rgba(7, 26, 24, 0.97) 0%, rgba(4, 13, 17, 0.99) 100%);
@@ -1305,6 +1306,7 @@ body.game-page .answers-container {
     max-width: 1040px;
     gap: 1rem;
     padding: 0 2rem 0 0;
+    overflow: visible;
 }
 
 body.game-page .answer {
