@@ -99,6 +99,10 @@
     </footer>
 
     <script>
+        // Configurações globais do Chart.js para tema escuro
+        Chart.defaults.color = '#fff';
+        Chart.defaults.borderColor = 'rgba(79, 116, 255, 0.2)';
+
         // Gráfico de distribuição de perguntas
         const questionsCtx = document.getElementById('questionsChart').getContext('2d');
         new Chart(questionsCtx, {
@@ -112,14 +116,32 @@
                         '#2196F3',
                         '#FFC107',
                         '#F44336'
-                    ]
+                    ],
+                    borderWidth: 2,
+                    borderColor: 'rgba(0, 0, 0, 0.3)'
                 }]
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: true,
                 plugins: {
                     legend: {
-                        position: 'bottom'
+                        position: 'bottom',
+                        labels: {
+                            color: '#fff',
+                            font: {
+                                size: 14,
+                                weight: '500'
+                            },
+                            padding: 15
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        borderColor: 'rgba(79, 116, 255, 0.5)',
+                        borderWidth: 1
                     }
                 }
             }
@@ -134,17 +156,64 @@
                 datasets: [{
                     label: 'Jogos',
                     data: <?php echo json_encode($gamesCount); ?>,
-                    borderColor: '#2196F3',
-                    tension: 0.1
+                    borderColor: '#4f74ff',
+                    backgroundColor: 'rgba(79, 116, 255, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#4f74ff',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 7
                 }]
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#fff',
+                            font: {
+                                size: 14,
+                                weight: '500'
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        borderColor: 'rgba(79, 116, 255, 0.5)',
+                        borderWidth: 1
+                    }
+                },
                 scales: {
                     y: {
                         beginAtZero: true,
                         ticks: {
-                            stepSize: 1
+                            stepSize: 1,
+                            color: '#a8bcff',
+                            font: {
+                                size: 12
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(79, 116, 255, 0.15)',
+                            drawBorder: false
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#a8bcff',
+                            font: {
+                                size: 12
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(79, 116, 255, 0.15)',
+                            drawBorder: false
                         }
                     }
                 }
