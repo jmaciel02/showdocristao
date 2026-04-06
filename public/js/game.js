@@ -73,6 +73,18 @@ const PRIZES = {
     4: [1000000]
 };
 
+function formatPrizeBoxAmount(value) {
+    if (!value) {
+        return '0 MIL';
+    }
+
+    if (value >= 1000000) {
+        return '1 MILHÃO';
+    }
+
+    return `${(value / 1000).toLocaleString('pt-BR')} MIL`;
+}
+
 // Quando o documento estiver pronto
 $(document).ready(function() {
     // Inicializar o jogo
@@ -182,12 +194,14 @@ function startGame() {
     // Atualizar interface
     updatePrizes();
     enableGameControls();
-    loadQuestion();
+    loadQuestion(true);
 }
 
-function loadQuestion() {
+function loadQuestion(forceNew = false) {
     // Carregar próxima pergunta do servidor
-    $.get(`/game/question?phase=${gameState.phase}&index=${gameState.questionIndex}`, function(data) {
+    const forceParam = forceNew ? '&force=1' : '';
+
+    $.get(`/game/question?phase=${gameState.phase}&index=${gameState.questionIndex}${forceParam}`, function(data) {
         if (data.error) {
             showGameOver('Erro ao carregar pergunta: ' + data.error);
             return;
@@ -230,9 +244,9 @@ function updatePrizeValues() {
     const correctPrize = prizes[currentIndex];
     
     // Atualizar interface
-    $('.prize-value').eq(0).find('.prize-value-amount').text(wrongPrize.toLocaleString('pt-BR') + ' MIL');
-    $('.prize-value').eq(1).find('.prize-value-amount').text(stopPrize.toLocaleString('pt-BR') + ' MIL');
-    $('.prize-value').eq(2).find('.prize-value-amount').text(correctPrize.toLocaleString('pt-BR') + ' MIL');
+    $('.prize-value').eq(0).find('.prize-value-amount').text(formatPrizeBoxAmount(wrongPrize));
+    $('.prize-value').eq(1).find('.prize-value-amount').text(formatPrizeBoxAmount(stopPrize));
+    $('.prize-value').eq(2).find('.prize-value-amount').text(formatPrizeBoxAmount(correctPrize));
 }
 
 function checkAnswer(answer) {
@@ -560,7 +574,7 @@ function useSkip() {
     }
     
     // Carregar próxima pergunta
-    loadQuestion();
+    loadQuestion(true);
 }
 
 // Funções auxiliares

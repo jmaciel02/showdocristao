@@ -43,9 +43,28 @@ class GameController
     {
         $phase = (int) ($request->getQuery('phase') ?? 1);
         $index = (int) ($request->getQuery('index') ?? 0);
+        $forceNew = (int) ($request->getQuery('force') ?? 0) === 1;
         
         try {
-            $question = $this->getNextQuestion($phase, $index);
+            $gameState = $_SESSION['game_state'] ?? $this->initializeGame();
+
+            if (
+                !$forceNew
+                && isset($gameState['current_question'], $gameState['phase'], $gameState['question_index'])
+                && $gameState['phase'] === $phase
+                && $gameState['question_index'] === $index
+            ) {
+                header('Content-Type: application/json');
+                return json_encode($gameState['current_question']);
+            }
+
+            $usedQuestions = $gameState['used_questions'][$phase] ?? [];
+            $question = $this->getNextQuestion($phase, $index, $usedQuestions);
+
+            $gameState['used_questions'][$phase] = $usedQuestions;
+            $gameState['current_question'] = $question;
+            $_SESSION['game_state'] = $gameState;
+
             header('Content-Type: application/json');
             return json_encode($question);
         } catch (\Exception $e) {
@@ -144,7 +163,13 @@ class GameController
                 'audience' => true,
                 'skip' => 3
             ],
-            'current_question' => $this->getNextQuestion(1, 0),
+            'current_question' => null,
+            'used_questions' => [
+                1 => [],
+                2 => [],
+                3 => [],
+                4 => []
+            ],
             'finished' => false
         ];
     }
@@ -173,7 +198,10 @@ class GameController
 
         $gameState['phase'] = $phase;
         $gameState['question_index'] = $questionIndex;
-        $gameState['current_question'] = $this->getNextQuestion($phase, $questionIndex);
+
+        $usedQuestions = $gameState['used_questions'][$phase] ?? [];
+        $gameState['current_question'] = $this->getNextQuestion($phase, $questionIndex, $usedQuestions);
+        $gameState['used_questions'][$phase] = $usedQuestions;
 
         return $gameState;
     }
@@ -181,45 +209,79 @@ class GameController
     /**
      * Retorna a próxima questão do jogo
      */
-    private function getNextQuestion(int $phase, int $questionIndex): array
+    private function getNextQuestion(int $phase, int $questionIndex, array &$usedQuestions = []): array
     {
         $db = Application::getDB();
+        $params = ['phase' => $phase];
+        $whereClause = 'WHERE q.phase = :phase';
+
+        $excludedQuestionIds = array_values(array_unique(array_map('intval', $usedQuestions)));
+
+        if (!empty($excludedQuestionIds)) {
+            $placeholders = [];
+
+            foreach ($excludedQuestionIds as $index => $questionId) {
+                $placeholder = 'excluded_' . $index;
+                $placeholders[] = ':' . $placeholder;
+                $params[$placeholder] = $questionId;
+            }
+
+            $whereClause .= ' AND q.id NOT IN (' . implode(', ', $placeholders) . ')';
+        }
+
         $stmt = $db->query(
-            "SELECT q.*, GROUP_CONCAT(a.id, ':', a.text, ':', a.is_correct ORDER BY a.id) as answers 
+            "SELECT q.* 
              FROM questions q 
-             JOIN answers a ON q.id = a.question_id 
-             WHERE q.phase = :phase 
-             GROUP BY q.id 
+             {$whereClause} 
              ORDER BY RAND() 
              LIMIT 1",
-            ['phase' => $phase]
+            $params
         );
-        
+
         $question = $stmt->fetch();
-        
+
+        if (!$question && !empty($excludedQuestionIds)) {
+            $usedQuestions = [];
+
+            return $this->getNextQuestion($phase, $questionIndex, $usedQuestions);
+        }
+
         if (!$question) {
             throw new \Exception("No questions available for phase {$phase}");
         }
 
-        // Format answers
-        $answersRaw = explode(',', $question['answers']);
+        $answersStmt = $db->query(
+            "SELECT id, text, is_correct 
+             FROM answers 
+             WHERE question_id = :question_id 
+             ORDER BY id",
+            ['question_id' => $question['id']]
+        );
+
+        $answers = $answersStmt->fetchAll();
+
+        if (count($answers) !== 4) {
+            throw new \Exception("Question {$question['id']} does not have exactly four answers");
+        }
+
         $formattedQuestion = [
             'id' => $question['id'],
             'text' => $question['text'],
-            'phase' => $question['phase'],
-            'answer1' => '',
-            'answer2' => '',
-            'answer3' => '',
-            'answer4' => '',
-            'correct_answer' => 1
+            'phase' => (int) $question['phase'],
         ];
-        
-        foreach ($answersRaw as $index => $answer) {
-            [$id, $text, $isCorrect] = explode(':', $answer);
-            $formattedQuestion['answer' . ($index + 1)] = $text;
-            if ($isCorrect) {
+
+        foreach ($answers as $index => $answer) {
+            $formattedQuestion['answer' . ($index + 1)] = $answer['text'];
+
+            if ((int) $answer['is_correct'] === 1) {
                 $formattedQuestion['correct_answer'] = $index + 1;
             }
+        }
+
+        $usedQuestions[] = (int) $question['id'];
+
+        if (!isset($formattedQuestion['correct_answer'])) {
+            throw new \Exception("Question {$question['id']} does not have a marked correct answer");
         }
 
         return $formattedQuestion;

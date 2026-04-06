@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/css/style.css">
     <link rel="icon" type="image/jpeg" href="/images/show_do_milhao.jpg">
 </head>
-<body>
+<body class="game-page">
     <header>
         <div class="container">
             <div class="user-info">
@@ -40,11 +40,11 @@
 
                 <div class="prize-values">
                     <div class="prize-value">
-                        <div class="prize-value-amount">2 MIL</div>
+                        <div class="prize-value-amount">1 MIL</div>
                         <div class="prize-value-label">ERRAR</div>
                     </div>
                     <div class="prize-value">
-                        <div class="prize-value-amount">4 MIL</div>
+                        <div class="prize-value-amount">2 MIL</div>
                         <div class="prize-value-label">PARAR</div>
                     </div>
                     <div class="prize-value">

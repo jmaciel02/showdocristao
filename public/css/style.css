@@ -1141,4 +1141,294 @@ tr:hover {
         grid-template-columns: 1fr;
     }
 }
+
+body.game-page {
+    background:
+        radial-gradient(circle at top right, rgba(34, 197, 94, 0.16), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.12), transparent 32%),
+        linear-gradient(180deg, #081014 0%, #05090d 100%);
+    color: var(--text-white);
+}
+
+body.game-page main {
+    min-height: calc(100vh - 120px);
+    padding: 1.25rem 0 2.5rem;
+}
+
+body.game-page header {
+    background: rgba(4, 12, 18, 0.92);
+    border-bottom: 1px solid rgba(44, 255, 143, 0.12);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+body.game-page header .container {
+    max-width: 1240px;
+}
+
+body.game-page .game-container {
+    position: relative;
+    overflow: hidden;
+    min-height: 900px;
+    padding: 2.25rem 2.75rem 2.5rem;
+    background: linear-gradient(180deg, rgba(7, 26, 24, 0.97) 0%, rgba(4, 13, 17, 0.99) 100%);
+    border: 2px solid rgba(44, 255, 143, 0.18);
+    border-radius: 10px;
+    box-shadow:
+        0 0 0 2px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+        0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+body.game-page .game-container::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(44, 255, 143, 0.08);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+body.game-page .game-logo {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    z-index: 2;
+    width: 300px;
+    max-width: 38%;
+    margin: 0;
+    transform: none;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
+}
+
+body.game-page .prize-info {
+    display: none;
+}
+
+body.game-page .question-container {
+    max-width: 1000px;
+    margin: 7.5rem auto 2.25rem;
+    padding: 1.45rem 2rem 1.35rem;
+    background: linear-gradient(180deg, #31d27f 0%, #18b96a 100%);
+    border: 3px solid rgba(77, 255, 168, 0.8);
+    clip-path: polygon(0 0, 96.5% 0, 100% 100%, 0 100%);
+    box-shadow:
+        0 0 0 3px rgba(0, 0, 0, 0.34),
+        0 10px 24px rgba(0, 0, 0, 0.42);
+}
+
+body.game-page .question-container::before {
+    display: none;
+}
+
+body.game-page .question-text {
+    padding: 0.75rem 1rem;
+    font-size: 2rem;
+    line-height: 1.22;
+    letter-spacing: 0.5px;
+}
+
+body.game-page .answers-container {
+    max-width: 1040px;
+    gap: 1rem;
+    padding: 0 2rem 0 0;
+}
+
+body.game-page .answer {
+    min-height: 68px;
+    margin-left: 90px;
+    padding: 0.85rem 2.8rem 0.85rem 4rem;
+    font-size: 1.42rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    background: linear-gradient(90deg, #3358ff 0%, #2f53ef 55%, #2a48c8 100%);
+    border: 2px solid rgba(23, 71, 195, 0.9);
+    box-shadow:
+        inset 0 0 24px rgba(0, 0, 0, 0.42),
+        0 8px 18px rgba(0, 0, 0, 0.25);
+    clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+}
+
+body.game-page .answer::before {
+    left: -90px;
+    width: 74px;
+    height: 68px;
+    font-size: 3rem;
+    border-width: 3px;
+}
+
+body.game-page .answer::after {
+    left: -14px;
+    width: 32px;
+}
+
+body.game-page .answer:nth-child(1)::before,
+body.game-page .answer:nth-child(1)::after,
+body.game-page .answer:nth-child(4)::before,
+body.game-page .answer:nth-child(4)::after {
+    background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+    border-color: #60a5fa;
+    color: #60a5fa;
+    -webkit-text-stroke-color: #ffffff;
+}
+
+body.game-page .answer:nth-child(2)::before,
+body.game-page .answer:nth-child(2)::after {
+    background: linear-gradient(135deg, #d97706 0%, #facc15 100%);
+    border-color: #fde047;
+    color: #fff6bd;
+    -webkit-text-stroke-color: #ffffff;
+}
+
+body.game-page .answer:nth-child(3)::before,
+body.game-page .answer:nth-child(3)::after {
+    background: linear-gradient(135deg, #059669 0%, #22c55e 100%);
+    border-color: #4ade80;
+    color: #a7f3d0;
+    -webkit-text-stroke-color: #ffffff;
+}
+
+body.game-page .answer:hover:not(:disabled),
+body.game-page .answer.selected {
+    transform: translateX(8px);
+    background: linear-gradient(90deg, #35a9ff 0%, #4f74ff 100%);
+}
+
+body.game-page .answer.correct {
+    background: linear-gradient(90deg, #11b864 0%, #0d9d56 100%);
+    border-color: #27c36f;
+}
+
+body.game-page .answer.wrong {
+    background: linear-gradient(90deg, #bd1717 0%, #980d0d 100%);
+    border-color: #f87171;
+}
+
+body.game-page .prize-values {
+    max-width: 780px;
+    margin: 2rem auto 0;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+body.game-page .prize-value {
+    min-width: 150px;
+}
+
+body.game-page .prize-value-amount {
+    display: flex;
+    min-width: 150px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.25rem;
+    background: #050505;
+    border: 2px solid #2cff8f;
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+    box-shadow:
+        inset 0 0 12px rgba(0, 0, 0, 0.85),
+        0 0 12px rgba(44, 255, 143, 0.28);
+    color: #ffffff;
+    text-shadow: none;
+}
+
+body.game-page .prize-value-label {
+    margin-top: 0.55rem;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+body.game-page .help-container {
+    max-width: 860px;
+    margin: 3rem auto 2rem;
+    padding: 1.1rem 1.25rem;
+    background: rgba(0, 0, 0, 0.28);
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+body.game-page .action-buttons {
+    margin-top: 1.5rem;
+}
+
+body.game-page .help-button,
+body.game-page .button {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 992px) {
+    body.game-page .game-logo {
+        max-width: 45%;
+    }
+
+    body.game-page .question-container {
+        margin-top: 8rem;
+    }
+
+    body.game-page .answers-container {
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    body.game-page .game-container {
+        min-height: auto;
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    body.game-page .game-logo {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 240px;
+        max-width: 78%;
+        margin: 0 auto 1rem;
+    }
+
+    body.game-page .question-container {
+        margin-top: 1rem;
+    }
+
+    body.game-page .question-text {
+        font-size: 1.3rem;
+    }
+
+    body.game-page .answer {
+        margin-left: 74px;
+        font-size: 1.1rem;
+    }
+
+    body.game-page .answer::before {
+        left: -74px;
+        width: 60px;
+        height: 60px;
+        font-size: 2.45rem;
+    }
+
+    body.game-page .answer::after {
+        width: 26px;
+    }
+}
+
+@media (max-width: 576px) {
+    body.game-page .question-container {
+        padding: 1.1rem 1rem;
+    }
+
+    body.game-page .answers-container {
+        padding: 0;
+    }
+
+    body.game-page .answer {
+        margin-left: 60px;
+        padding-left: 3rem;
+    }
+
+    body.game-page .answer::before {
+        left: -60px;
+        width: 50px;
+        height: 50px;
+        font-size: 2rem;
+    }
+}
  
