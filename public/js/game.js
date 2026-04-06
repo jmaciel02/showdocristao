@@ -283,9 +283,11 @@ function checkAnswer(answer) {
         if (gameState.questionIndex === PRIZES[gameState.phase].length - 1) {
             if (gameState.phase === 4) {
                 // Ganhou o jogo!
-                setTimeout(() => {
-                    showGameOver('Parabéns! Você ganhou o MILHÃO!', true);
-                }, 2000);
+                saveGame(1000000, function() {
+                    setTimeout(() => {
+                        showGameOver('Parabéns! Você ganhou o MILHÃO!');
+                    }, 2000);
+                });
             } else {
                 // Avançar para próxima fase
                 gameState.phase++;
@@ -306,9 +308,11 @@ function checkAnswer(answer) {
         // Jogador recebe o prêmio garantido
         const finalPrize = gameState.guaranteedPrize;
         
-        setTimeout(() => {
-            showGameOver(`Que pena! Você errou. Seu prêmio final é R$ ${finalPrize.toLocaleString('pt-BR')}`, false);
-        }, 2000);
+        saveGame(finalPrize, function() {
+            setTimeout(() => {
+                showGameOver(`Que pena! Você errou. Seu prêmio final é R$ ${finalPrize.toLocaleString('pt-BR')}`);
+            }, 2000);
+        });
     }
 }
 
@@ -358,38 +362,37 @@ function handleWrongAnswer() {
     }, 2000);
 }
 
-function stopGame() {
-    if (!gameState.currentQuestion) return;
-    
-    // Salvar o jogo no servidor
+function saveGame(prize, callback) {
     $.ajax({
         url: '/game/end',
         method: 'POST',
         data: {
-            prize: gameState.currentPrize,
-            phase: gameState.phase,
-            question_index: gameState.questionIndex
+            prize: prize,
+            csrf_token: typeof CSRF_TOKEN !== 'undefined' ? CSRF_TOKEN : ''
         },
         success: function(response) {
             try {
                 response = typeof response === 'string' ? JSON.parse(response) : response;
-                if (response.success) {
-                    showGameOver(`Você decidiu parar! Seu prêmio final é R$ ${gameState.currentPrize.toLocaleString('pt-BR')}`, true);
-                } else {
-                    showGameOver('Erro ao salvar o jogo: ' + (response.error || 'Erro desconhecido'));
-                }
+                if (callback) callback(response.success === true);
             } catch (e) {
                 console.error('Erro ao processar resposta:', e);
-                showGameOver('Erro ao processar resposta do servidor');
+                if (callback) callback(false);
             }
         },
         error: function(xhr, status, error) {
-            console.error('Erro na requisição:', error);
-            showGameOver('Erro ao salvar o jogo. Por favor, tente novamente.');
+            console.error('Erro ao salvar jogo:', error);
+            if (callback) callback(false);
         }
     });
+}
+
+function stopGame() {
+    if (!gameState.currentQuestion) return;
     
-    // Esconder modal de confirmação
+    saveGame(gameState.currentPrize, function(success) {
+        showGameOver(`Você decidiu parar! Seu prêmio final é R$ ${gameState.currentPrize.toLocaleString('pt-BR')}`);
+    });
+    
     $('#stop-game-modal').hide();
 }
 

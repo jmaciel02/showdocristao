@@ -165,6 +165,9 @@
     <audio id="final-sound" src="/sounds/final.mp3"></audio>
     <audio id="help-sound" src="/sounds/help.mp3"></audio>
 
+    <script>
+        const CSRF_TOKEN = '<?php echo htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES); ?>';
+    </script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="/js/game.js"></script>
 </body>
