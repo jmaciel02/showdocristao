@@ -58,43 +58,30 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($questions as $question): ?>
-                    <tr>
-                        <td><?php echo $question['id']; ?></td>
-                        <td><?php echo htmlspecialchars($question['text']); ?></td>
-                        <td>Fase <?php echo $question['phase']; ?></td>
-                        <td>
-                            <button class="button button-small view-answers" data-question-id="<?php echo $question['id']; ?>">
-                                Ver Respostas
-                            </button>
-                        </td>
-                        <td>
-                            <button class="button button-small edit-question" data-question-id="<?php echo $question['id']; ?>">
-                                Editar
-                            </button>
-                            <button class="button button-small button-danger delete-question" data-question-id="<?php echo $question['id']; ?>">
-                                Excluir
-                            </button>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
+                    <?php if (!empty($questions)): ?>
+                        <?php foreach ($questions as $question): ?>
+                        <tr data-phase="<?php echo $question['phase']; ?>">
+                            <td><?php echo $question['id']; ?></td>
+                            <td><?php echo htmlspecialchars($question['text']); ?></td>
+                            <td>Fase <?php echo $question['phase']; ?></td>
+                            <td><?php echo $question['answer_count']; ?> respostas</td>
+                            <td>
+                                <button class="button button-small button-danger delete-question" data-question-id="<?php echo $question['id']; ?>">
+                                    Excluir
+                                </button>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #a8bcff;">Nenhuma pergunta cadastrada</td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
 
-            <div class="pagination">
-                <?php if ($currentPage > 1): ?>
-                    <a href="?page=<?php echo $currentPage - 1; ?>" class="button button-small">&laquo; Anterior</a>
-                <?php endif; ?>
-                
-                <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-                    <a href="?page=<?php echo $i; ?>" class="button button-small <?php echo $i === $currentPage ? 'active' : ''; ?>">
-                        <?php echo $i; ?>
-                    </a>
-                <?php endfor; ?>
-                
-                <?php if ($currentPage < $totalPages): ?>
-                    <a href="?page=<?php echo $currentPage + 1; ?>" class="button button-small">Próxima &raquo;</a>
-                <?php endif; ?>
+            <div class="admin-actions" style="margin-top: 2rem;">
+                <a href="/admin" class="button button-secondary">Voltar ao Dashboard</a>
             </div>
         </div>
     </main>
@@ -105,6 +92,7 @@
             <h3>Adicionar Pergunta</h3>
             <form id="question-form" class="admin-form">
                 <input type="hidden" name="id" id="question-id">
+                <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token']; ?>">
                 
                 <div class="form-group">
                     <label for="question-text">Pergunta:</label>
@@ -260,10 +248,12 @@
 
             $('#confirm-delete').click(function() {
                 const questionId = $(this).data('question-id');
+                const csrfToken = $('input[name="csrf_token"]').val();
                 
                 $.ajax({
                     url: `/admin/questions/${questionId}`,
                     method: 'DELETE',
+                    data: { csrf_token: csrfToken },
                     success: function() {
                         location.reload();
                     }

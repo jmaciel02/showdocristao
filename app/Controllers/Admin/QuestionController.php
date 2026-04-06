@@ -19,17 +19,17 @@ class QuestionController
     {
         $db = Application::getDB();
         $stmt = $db->query(
-            "SELECT q.*, GROUP_CONCAT(a.text) as answers 
+            "SELECT q.*, 
+                    (SELECT COUNT(*) FROM answers WHERE question_id = q.id) as answer_count
              FROM questions q 
-             JOIN answers a ON q.id = a.question_id 
-             GROUP BY q.id 
              ORDER BY q.phase, q.id"
         );
         
         $questions = $stmt->fetchAll();
 
-        // TODO: Implementar view da listagem de perguntas
-        return "Questions List - " . json_encode($questions);
+        ob_start();
+        require_once __DIR__ . '/../../../views/admin/questions.php';
+        return ob_get_clean();
     }
 
     /**
