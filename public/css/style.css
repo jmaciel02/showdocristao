@@ -1724,35 +1724,16 @@ body.game-page .button {
     }
 
     body.game-page .question-container {
-        margin-top: 8rem;
-    }
-
-    body.game-page .answers-container {
-        padding-right: 0;
-    }
-}
-
-@media (max-width: 768px) {
-    body.game-page .game-container {
-        min-height: auto;
-        padding: 1.5rem 1rem 2rem;
-    }
-
-    body.game-page .game-logo {
-        position: relative;
-        top: auto;
-        left: auto;
-        width: 240px;
-        max-width: 78%;
-        margin: 0 auto 1rem;
-    }
-
-    body.game-page .question-container {
-        margin-top: 1rem;
+        max-width: 90%;
+        padding: 1.5rem 1.2rem;
     }
 
     body.game-page .question-text {
-        font-size: 1.3rem;
+        font-size: 1.4rem;
+    }
+
+    body.game-page .answers-container {
+        max-width: 90%;
     }
 
     body.game-page .answer {
@@ -1772,18 +1753,84 @@ body.game-page .button {
     }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 768px) {
+    body.game-page .game-container {
+        min-height: auto;
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    body.game-page .game-logo {
+        max-width: 50%;
+        margin-bottom: 1.5rem;
+    }
+
     body.game-page .question-container {
-        padding: 1.1rem 1rem;
+        max-width: 95%;
+        padding: 1.2rem 1rem;
+        margin-top: 1rem;
+    }
+
+    body.game-page .question-text {
+        font-size: 1.3rem;
     }
 
     body.game-page .answers-container {
+        max-width: 95%;
+        padding: 0;
+    }
+
+    body.game-page .answer {
+        margin-left: 74px;
+        font-size: 1.1rem;
+        padding: 1rem 1rem 1rem 3rem;
+    }
+
+    body.game-page .answer::before {
+        left: -74px;
+        width: 60px;
+        height: 60px;
+        font-size: 2.45rem;
+    }
+
+    body.game-page .answer::after {
+        width: 26px;
+    }
+
+    body.game-page .answer-number {
+        left: -39px;
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    body.game-page .game-container {
+        padding: 1rem 0.5rem 1.5rem;
+    }
+
+    body.game-page .game-logo {
+        max-width: 60%;
+        margin-bottom: 1rem;
+    }
+
+    body.game-page .question-container {
+        max-width: 98%;
+        padding: 1rem 0.8rem;
+    }
+
+    body.game-page .question-text {
+        font-size: 1.2rem;
+        line-height: 1.4;
+    }
+
+    body.game-page .answers-container {
+        max-width: 98%;
         padding: 0;
     }
 
     body.game-page .answer {
         margin-left: 60px;
-        padding-left: 3rem;
+        padding: 0.8rem 0.8rem 0.8rem 2.5rem;
+        font-size: 1rem;
     }
 
     body.game-page .answer::before {
@@ -1791,6 +1838,83 @@ body.game-page .button {
         width: 50px;
         height: 50px;
         font-size: 2rem;
+    }
+
+    body.game-page .answer::after {
+        width: 22px;
+    }
+
+    body.game-page .answer-number {
+        left: -32px;
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body.game-page .game-logo {
+        max-width: 70%;
+    }
+
+    body.game-page .question-container {
+        padding: 0.8rem 0.6rem;
+    }
+
+    body.game-page .question-text {
+        font-size: 1.1rem;
+    }
+
+    body.game-page .answer {
+        margin-left: 50px;
+        padding: 0.7rem 0.7rem 0.7rem 2rem;
+        font-size: 0.95rem;
+    }
+
+    body.game-page .answer::before {
+        left: -50px;
+        width: 45px;
+        height: 45px;
+        font-size: 1.8rem;
+    }
+
+    body.game-page .answer::after {
+        width: 20px;
+    }
+
+    body.game-page .answer-number {
+        left: -28px;
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 360px) {
+    body.game-page .game-container {
+        padding: 0.8rem 0.3rem 1rem;
+    }
+
+    body.game-page .question-text {
+        font-size: 1rem;
+    }
+
+    body.game-page .answer {
+        margin-left: 45px;
+        padding: 0.6rem 0.6rem 0.6rem 1.8rem;
+        font-size: 0.9rem;
+    }
+
+    body.game-page .answer::before {
+        left: -45px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.6rem;
+    }
+
+    body.game-page .answer::after {
+        width: 18px;
+    }
+
+    body.game-page .answer-number {
+        left: -25px;
+        font-size: 1.4rem;
     }
 }
 
@@ -2281,22 +2405,72 @@ footer p {
 }
 
 /* Responsividade do Admin */
-@media (max-width: 992px) {
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
     .chart-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 992px) {
+    .admin-container {
+        padding: 1.5rem;
     }
     
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
     }
     
-    .questions-actions {
+    .chart-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .chart-card {
+        padding: 1.5rem;
+    }
+    
+    .admin-table {
+        font-size: 0.95rem;
+    }
+    
+    .admin-table th,
+    .admin-table td {
+        padding: 1rem 0.8rem;
+    }
+    
+    .questions-actions,
+    .users-actions {
         flex-direction: column;
         align-items: stretch;
+        gap: 1rem;
     }
     
     .filters {
         max-width: 100%;
+        flex-direction: column;
+    }
+    
+    .filters .select,
+    .filters .input {
+        width: 100%;
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+        padding: 1rem;
+    }
+    
+    .user-info {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
     }
 }
 
@@ -2307,40 +2481,114 @@ footer p {
     
     .stats-grid {
         grid-template-columns: 1fr;
+        gap: 1rem;
     }
     
     .chart-card {
         padding: 1rem;
     }
     
-    .admin-table th,
-    .admin-table td {
-        padding: 0.8rem 0.5rem;
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .admin-table {
         font-size: 0.9rem;
     }
     
-    header {
-        flex-direction: column;
-        gap: 1rem;
-        text-align: center;
+    .admin-table th,
+    .admin-table td {
+        padding: 0.8rem 0.5rem;
+        font-size: 0.85rem;
     }
     
-    .user-info {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-    
-    .filters {
-        flex-direction: column;
+    .admin-table th:nth-child(5),
+    .admin-table td:nth-child(5),
+    .admin-table th:nth-child(6),
+    .admin-table td:nth-child(6) {
+        display: none;
     }
     
     .modal-content {
         padding: 1.5rem;
+        margin: 1rem;
     }
     
     .form-actions,
     .modal-actions {
         flex-direction: column;
+    }
+    
+    .button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .button-small {
+        width: auto;
+        padding: 0.5rem 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-container {
+        padding: 0.5rem;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .admin-container h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+    
+    .stat-card h3 {
+        font-size: 1.5rem;
+    }
+    
+    .chart-card h3 {
+        font-size: 1.1rem;
+    }
+    
+    .admin-table {
+        font-size: 0.8rem;
+    }
+    
+    .admin-table th,
+    .admin-table td {
+        padding: 0.6rem 0.3rem;
+        font-size: 0.75rem;
+    }
+    
+    .admin-table th:nth-child(4),
+    .admin-table td:nth-child(4),
+    .admin-table th:nth-child(5),
+    .admin-table td:nth-child(5),
+    .admin-table th:nth-child(6),
+    .admin-table td:nth-child(6) {
+        display: none;
+    }
+    
+    .role-badge,
+    .status-badge {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.6rem;
+    }
+    
+    .button {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+    }
+    
+    .modal-content {
+        padding: 1rem;
+        margin: 0.5rem;
+    }
+    
+    .modal-content h3 {
+        font-size: 1.3rem;
     }
 }
  
