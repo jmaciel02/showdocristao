@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Números Laterais</title>
+    <link rel="stylesheet" href="http://localhost:8080/css/style.css">
+    <style>
+        body {
+            padding: 2rem;
+            background: #0a1929;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2cff8f;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .debug-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        .debug-section h2 {
+            color: #2cff8f;
+            margin-bottom: 1rem;
+        }
+        .debug-info {
+            color: #fff;
+            font-family: monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .test-answer {
+            margin: 1rem 0;
+            position: relative;
+        }
+        .test-answer::before {
+            content: attr(data-debug);
+            position: absolute;
+            top: -25px;
+            left: 0;
+            color: #ff6b6b;
+            font-size: 0.8rem;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body class="game-page">
+    <div class="test-container">
+        <h1>🔍 DEBUG - Teste Números Laterais</h1>
+        
+        <div class="debug-section">
+            <h2>Informações de Debug</h2>
+            <div class="debug-info">
+                <p>• Z-index do answer-number: 999</p>
+                <p>• Position do answer: relative</p>
+                <p>• Overflow do answer: visible</p>
+                <p>• Left do answer-number: -85px</p>
+                <p>• Width do answer-number: 70px</p>
+                <p>• Margin-left do answer: 85px</p>
+            </div>
+        </div>
+
+        <div class="debug-section">
+            <h2>Teste 1: Código Original (do game.php)</h2>
+            <div class="answers-container">
+                <div class="test-answer" data-debug="answer 1">
+                    <button class="answer" data-option="1">
+                        <span class="answer-number">1</span>
+                        <span class="answer-label">ZODÍACO</span>
+                    </button>
+                </div>
+                <div class="test-answer" data-debug="answer 2">
+                    <button class="answer" data-option="2">
+                        <span class="answer-number">2</span>
+                        <span class="answer-label">CHINÊS</span>
+                    </button>
+                </div>
+                <div class="test-answer" data-debug="answer 3">
+                    <button class="answer" data-option="3">
+                        <span class="answer-number">3</span>
+                        <span class="answer-label">INDIANO</span>
+                    </button>
+                </div>
+                <div class="test-answer" data-debug="answer 4">
+                    <button class="answer" data-option="4">
+                        <span class="answer-number">4</span>
+                        <span class="answer-label">CIGANO</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="debug-section">
+            <h2>Teste 2: Sem clip-path (para ver se isso corta)</h2>
+            <style>
+                .no-clip .answer {
+                    clip-path: none !important;
+                    border-radius: 8px !important;
+                }
+            </style>
+            <div class="answers-container no-clip">
+                <div class="test-answer" data-debug="answer 1 (no clip)">
+                    <button class="answer" data-option="1">
+                        <span class="answer-number">1</span>
+                        <span class="answer-label">ZODÍACO</span>
+                    </button>
+                </div>
+                <div class="test-answer" data-debug="answer 2 (no clip)">
+                    <button class="answer" data-option="2">
+                        <span class="answer-number">2</span>
+                        <span class="answer-label">CHINÊS</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="debug-section">
+            <h2>Teste 3: Com margin-left 0 (para ver se o problema é o margin)</h2>
+            <style>
+                .no-margin .answer {
+                    margin-left: 0 !important;
+                }
+                .no-margin .answer-number {
+                    left: -90px !important;
+                }
+            </style>
+            <div class="answers-container no-margin">
+                <div class="test-answer" data-debug="answer 1 (margin 0)">
+                    <button class="answer" data-option="1">
+                        <span class="answer-number">1</span>
+                        <span class="answer-label">ZODÍACO</span>
+                    </button>
+                </div>
+                <div class="test-answer" data-debug="answer 2 (margin 0)">
+                    <button class="answer" data-option="2">
+                        <span class="answer-number">2</span>
+                        <span class="answer-label">CHINÊS</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="debug-section">
+            <h2>Teste 4: Números com left positivo (dentro do botão)</h2>
+            <style>
+                .inside-number .answer-number {
+                    left: 10px !important;
+                    color: red !important;
+                    font-size: 2rem !important;
+                }
+            </style>
+            <div class="answers-container inside-number">
+                <div class="test-answer" data-debug="answer 1 (número dentro)">
+                    <button class="answer" data-option="1">
+                        <span class="answer-number">1</span>
+                        <span class="answer-label">ZODÍACO</span>
+                    </button>
+                </div>
+                <div class="test-answer" data-debug="answer 2 (número dentro)">
+                    <button class="answer" data-option="2">
+                        <span class="answer-number">2</span>
+                        <span class="answer-label">CHINÊS</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="debug-section">
+            <h2>Teste 5: Versão simplificada (sem CSS complexo)</h2>
+            <style>
+                .simple-answer {
+                    position: relative;
+                    background: #0066cc;
+                    color: white;
+                    padding: 15px;
+                    margin: 10px 0;
+                    margin-left: 85px;
+                    border-radius: 8px;
+                    border: 2px solid #004999;
+                    min-height: 50px;
+                    display: flex;
+                    align-items: center;
+                }
+                .simple-number {
+                    position: absolute;
+                    left: -70px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    width: 60px;
+                    height: 60px;
+                    background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+                    border: 3px solid #60a5fa;
+                    color: #60a5fa;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 900;
+                    font-size: 2rem;
+                    border-radius: 8px;
+                    z-index: 999;
+                }
+                .simple-label {
+                    margin-left: 20px;
+                }
+            </style>
+            <div class="simple-answer">
+                <span class="simple-number">1</span>
+                <span class="simple-label">RESPOSTA SIMPLES 1</span>
+            </div>
+            <div class="simple-answer">
+                <span class="simple-number" style="background: linear-gradient(135deg, #d97706 0%, #facc15 100%); border-color: #fde047; color: #fff6bd;">2</span>
+                <span class="simple-label">RESPOSTA SIMPLES 2</span>
+            </div>
+            <div class="simple-answer">
+                <span class="simple-number" style="background: linear-gradient(135deg, #059669 0%, #22c55e 100%); border-color: #4ade80; color: #a7f3d0;">3</span>
+                <span class="simple-label">RESPOSTA SIMPLES 3</span>
+            </div>
+        </div>
+
+        <div class="debug-section">
+            <h2>Ações</h2>
+            <button onclick="location.reload()" style="background: #2cff8f; color: black; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                🔄 Recarregar Página
+            </button>
+            <button onclick="location.href='http://localhost:8080/game'" style="background: #2cff8f; color: black; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-left: 10px;">
+                🎮 Ir para o Jogo
+            </button>
+        </div>
+    </div>
+
+    <script>
+        console.log('%c🔍 DEBUG CARREGADO', 'color: #2cff8f; font-size: 16px; font-weight: bold;');
+        console.log('Verifique no console se há erros de CSS');
+        console.log('Use as ferramentas de desenvolvedor para inspecionar os elementos .answer-number');
+        
+        // Verificar se os números existem no DOM
+        document.addEventListener('DOMContentLoaded', function() {
+            const numbers = document.querySelectorAll('.answer-number');
+            console.log(`Encontrados ${numbers.length} elementos .answer-number`);
+            
+            numbers.forEach((num, index) => {
+                const styles = window.getComputedStyle(num);
+                console.log(`Número ${index + 1}:`, {
+                    display: styles.display,
+                    position: styles.position,
+                    left: styles.left,
+                    zIndex: styles.zIndex,
+                    visibility: styles.visibility,
+                    opacity: styles.opacity
+                });
+            });
+        });
+    </script>
+</body>
+</html>

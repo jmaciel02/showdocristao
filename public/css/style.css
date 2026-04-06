@@ -336,9 +336,9 @@ footer .container {
     font-size: 1.5rem;
     text-transform: uppercase;
     position: relative;
+    overflow: visible;
     min-height: 70px;
     margin-left: 85px;
-    overflow: visible;
     clip-path: polygon(-45% 0, 100% 0, 95% 100%, 0 100%);
     border: 2px solid #004999;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
