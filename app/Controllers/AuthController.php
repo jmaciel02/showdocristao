@@ -63,7 +63,11 @@ class AuthController
         ];
         $_SESSION['user_name'] = $user['name'];
 
-        header('Location: /game');
+        if ($user['role'] === 'admin') {
+            header('Location: /admin');
+        } else {
+            header('Location: /game');
+        }
         exit;
     }
 
