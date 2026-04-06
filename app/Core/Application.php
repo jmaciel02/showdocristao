@@ -46,6 +46,8 @@ class Application
         $this->router->get('/admin', 'Admin\DashboardController@index', true, true);
         $this->router->get('/admin/questions', 'Admin\QuestionController@index', true, true);
         $this->router->post('/admin/questions', 'Admin\QuestionController@store', true, true);
+        $this->router->get('/admin/users', 'Admin\UserController@index', true, true);
+        $this->router->post('/admin/users/delete', 'Admin\UserController@delete', true, true);
     }
 
     /**

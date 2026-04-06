@@ -48,22 +48,37 @@ class Router
     {
         $path = $this->request->getPath();
         $method = $this->request->getMethod();
-        $route = $this->routes[$method][$path] ?? null;
+        $routeInfo = $this->routes[$method][$path] ?? false;
 
-        if (!$route) {
-            throw new \Exception('Route not found');
+        if ($routeInfo === false) {
+            http_response_code(404);
+            return "404 Not Found";
         }
 
-        if ($route['auth'] && !isset($_SESSION['user'])) {
-            header('Location: /login');
-            exit;
+        // Verificação CSRF para requisições POST
+        if ($method === 'post' && !in_array($path, ['/login', '/register'])) {
+            $token = $this->request->getBody()['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+            if (empty($token) || !hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
+                http_response_code(403);
+                return "403 Forbidden - Invalid CSRF Token";
+            }
         }
 
-        if ($route['admin'] && (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin')) {
-            throw new \Exception('Unauthorized');
+        // Verificação de Autenticação
+        if ($routeInfo['auth']) {
+            if (!isset($_SESSION['user'])) {
+                header('Location: /login');
+                exit;
+            }
+
+            // Verificação de Admin
+            if ($routeInfo['admin'] && $_SESSION['user']['role'] !== 'admin') {
+                http_response_code(403);
+                return "403 Forbidden - Admin access required";
+            }
         }
 
-        [$controller, $action] = explode('@', $route['callback']);
+        [$controller, $action] = explode('@', $routeInfo['callback']);
         $controller = "App\\Controllers\\{$controller}";
         
         if (!class_exists($controller)) {
