@@ -54,7 +54,7 @@ class GameController
                 && $gameState['phase'] === $phase
                 && $gameState['question_index'] === $index
             ) {
-                header('Content-Type: application/json');
+                header('Content-Type: application/json; charset=utf-8');
                 return json_encode($gameState['current_question']);
             }
 
@@ -65,7 +65,7 @@ class GameController
             $gameState['current_question'] = $question;
             $_SESSION['game_state'] = $gameState;
 
-            header('Content-Type: application/json');
+            header('Content-Type: application/json; charset=utf-8');
             return json_encode($question);
         } catch (\Exception $e) {
             http_response_code(404);

@@ -222,7 +222,7 @@ function loadQuestion(forceNew = false) {
         });
         
         // Resetar seleção
-        $('.answer').removeClass('selected correct wrong')
+        $('.answer').removeClass('selected correct wrong reveal-correct')
             .prop('disabled', false)
             .css('opacity', '1');
         $('#confirm-answer').prop('disabled', true);
