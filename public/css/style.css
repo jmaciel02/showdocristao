@@ -1720,13 +1720,20 @@ body.game-page .button {
 
 @media (max-width: 992px) {
     body.game-page .game-logo {
-        max-width: 45%;
-        margin-bottom: 3rem;
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        display: block;
+        max-width: 280px;
+        width: 55%;
+        margin: 0 auto 2.5rem auto;
     }
 
     body.game-page .question-container {
         max-width: 90%;
         padding: 1.5rem 1.2rem;
+        margin-top: 0;
     }
 
     body.game-page .prize-values {
@@ -1765,12 +1772,13 @@ body.game-page .button {
 @media (max-width: 768px) {
     body.game-page .game-container {
         min-height: auto;
-        padding: 2rem 1rem 2rem;
+        padding: 1.5rem 1rem 2rem;
     }
 
     body.game-page .game-logo {
-        max-width: 50%;
-        margin-bottom: 3rem;
+        max-width: 260px;
+        width: 60%;
+        margin-bottom: 2rem;
     }
 
     body.game-page .question-container {
@@ -1839,12 +1847,13 @@ body.game-page .button {
 
 @media (max-width: 576px) {
     body.game-page .game-container {
-        padding: 1.5rem 0.5rem 1.5rem;
+        padding: 1.2rem 0.5rem 1.5rem;
     }
 
     body.game-page .game-logo {
-        max-width: 65%;
-        margin-bottom: 2.5rem;
+        max-width: 220px;
+        width: 65%;
+        margin-bottom: 1.5rem;
     }
 
     body.game-page .question-container {
@@ -1922,8 +1931,9 @@ body.game-page .button {
 
 @media (max-width: 480px) {
     body.game-page .game-logo {
-        max-width: 75%;
-        margin-bottom: 2rem;
+        max-width: 200px;
+        width: 70%;
+        margin-bottom: 1.2rem;
     }
 
     body.game-page .question-container {
@@ -1976,8 +1986,9 @@ body.game-page .button {
     }
 
     body.game-page .game-logo {
-        max-width: 80%;
-        margin-bottom: 1.8rem;
+        max-width: 180px;
+        width: 75%;
+        margin-bottom: 1rem;
     }
 
     body.game-page .question-text {
