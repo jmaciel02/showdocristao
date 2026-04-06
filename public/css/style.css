@@ -187,6 +187,7 @@ header h1 {
     padding: 3rem 2rem;
     border-radius: 16px;
     border: 1px solid rgba(107, 143, 255, 0.1);
+    margin-bottom: 4rem;
 }
 
 .prizes h2 {
@@ -196,45 +197,63 @@ header h1 {
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-.prize-tiers {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+.prizes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1.5rem;
     margin-bottom: 2rem;
 }
 
-.prize-tier {
+.prize-card {
     background: linear-gradient(180deg, #1a2228 0%, #111a22 100%);
-    padding: 1.5rem 2.5rem;
+    padding: 1.5rem;
     border-radius: 12px;
     border: 1px solid rgba(107, 143, 255, 0.1);
-    min-width: 200px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-align: left;
 }
 
-.prize-tier:last-child {
+.prize-card h3 {
+    color: #6b8fff;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(107, 143, 255, 0.2);
+    padding-bottom: 0.5rem;
+}
+
+.prize-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.prize-card li {
+    color: #cad5e7;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+}
+
+.prize-card:last-child {
     background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
     border-color: #fde047;
-    transform: scale(1.05);
+    grid-column: 1 / -1;
+    text-align: center;
 }
 
-.prize-tier:last-child h3,
-.prize-tier:last-child .amount {
+.prize-card:last-child h3 {
     color: #fff8de;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    border-bottom-color: rgba(255, 255, 255, 0.3);
 }
 
-.prize-tier h3 {
-    color: #6b8fff;
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-}
-
-.prize-tier .amount {
-    color: #f8fbff;
-    font-size: 2rem;
+.prize-card:last-child li {
+    color: #fff8de;
+    font-size: 1.5rem;
     font-weight: 900;
+    justify-content: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .container {
@@ -1007,48 +1026,77 @@ tr:hover {
 }
 
 /* Ranking */
-.ranking-container {
-    background-color: var(--bg-primary);
-    padding: var(--spacing-xl);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
+.ranking-preview {
+    margin-bottom: 4rem;
 }
 
-.ranking-container h2 {
+.ranking-preview h2 {
     text-align: center;
-    color: var(--primary);
-    margin-bottom: var(--spacing-xl);
-    font-size: 2rem;
+    font-size: 2.5rem;
+    color: #f8fbff;
+    margin-bottom: 2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-.table-container {
-    overflow-x: auto;
-    margin-bottom: var(--spacing-xl);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+.ranking-table-container {
+    background: linear-gradient(180deg, #1a2228 0%, #111a22 100%);
+    border-radius: 12px;
+    border: 1px solid rgba(107, 143, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
 }
 
-.table-container table {
+.ranking-table {
     width: 100%;
     border-collapse: collapse;
-    background-color: var(--bg-primary);
+}
+
+.ranking-table th {
+    background-color: rgba(32, 52, 127, 0.2);
+    color: #6b8fff;
+    padding: 1.5rem;
+    text-align: left;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(107, 143, 255, 0.2);
+}
+
+.ranking-table td {
+    padding: 1.5rem;
+    color: #cad5e7;
+    border-bottom: 1px solid rgba(107, 143, 255, 0.05);
+}
+
+.ranking-table tr:last-child td {
+    border-bottom: none;
+}
+
+.ranking-table tr:hover td {
+    background-color: rgba(107, 143, 255, 0.05);
+}
+
+.ranking-table .position {
+    font-weight: 900;
+    color: #f8fbff;
+}
+
+.ranking-table .prize {
+    color: #4ade80;
+    font-weight: bold;
 }
 
 .table-container th {
-    background-color: var(--primary);
-    color: var(--text-white);
-    padding: var(--spacing-md);
+    background-color: rgba(32, 52, 127, 0.2);
+    color: #6b8fff;
+    padding: 1.5rem;
     text-align: left;
-    font-weight: 600;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(107, 143, 255, 0.2);
 }
 
 .table-container td {
-    padding: var(--spacing-md);
-    border-bottom: 1px solid var(--bg-secondary);
-}
-
-.table-container tr:hover {
-    background-color: var(--bg-secondary);
+    padding: 1.5rem;
+    color: #cad5e7;
+    border-bottom: 1px solid rgba(107, 143, 255, 0.05);
 }
 
 .table-container tr:last-child td {
@@ -1057,7 +1105,11 @@ tr:hover {
 
 .table-container td:first-child {
     font-weight: bold;
-    color: var(--primary);
+    color: #f8fbff;
+}
+
+.table-container tr:hover td {
+    background-color: rgba(107, 143, 255, 0.05);
 }
 
 .prize-values {
