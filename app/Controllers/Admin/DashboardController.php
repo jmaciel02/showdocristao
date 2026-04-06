@@ -19,17 +19,51 @@ class DashboardController
     public function index(Request $request): string
     {
         $db = Application::getDB();
-        
+
         // Estatísticas básicas
-        $stats = [
-            'total_users' => $this->getTotalUsers($db),
-            'total_questions' => $this->getTotalQuestions($db),
-            'total_games' => $this->getTotalGames($db),
-            'average_score' => $this->getAverageScore($db)
+        $totalUsers = $this->getTotalUsers($db);
+        $totalQuestions = $this->getTotalQuestions($db);
+        $totalGames = $this->getTotalGames($db);
+        $averagePrize = $this->getAverageScore($db);
+
+        // Buscar dados reais para os gráficos (dados de exemplo para evitar quebra se as tabelas estiverem vazias)
+        $questionsByPhase = [
+            $this->getQuestionsCountByPhase($db, 1),
+            $this->getQuestionsCountByPhase($db, 2),
+            $this->getQuestionsCountByPhase($db, 3),
+            $this->getQuestionsCountByPhase($db, 4)
         ];
 
-        // TODO: Implementar view do dashboard
-        return "Admin Dashboard - " . json_encode($stats);
+        // Jogos recentes com join para pegar o nome do usuário
+        $stmt = $db->query("
+            SELECT g.*, u.name as user_name, g.score as prize 
+            FROM games g 
+            JOIN users u ON g.user_id = u.id 
+            ORDER BY g.created_at DESC 
+            LIMIT 5
+        ");
+        $recentGames = $stmt->fetchAll();
+
+        // Dados simulados para o gráfico de jogos por dia
+        $gamesDates = [];
+        $gamesCount = [];
+        for ($i = 6; $i >= 0; $i--) {
+            $date = date('Y-m-d', strtotime("-$i days"));
+            $gamesDates[] = date('d/m', strtotime($date));
+            
+            $stmt = $db->query("SELECT COUNT(*) as total FROM games WHERE DATE(created_at) = ?", [$date]);
+            $gamesCount[] = (int) $stmt->fetch()['total'];
+        }
+
+        ob_start();
+        require_once dirname(__DIR__, 3) . '/views/admin/dashboard.php';
+        return ob_get_clean();
+    }
+
+    private function getQuestionsCountByPhase(Database $db, int $phase): int
+    {
+        $stmt = $db->query("SELECT COUNT(*) as total FROM questions WHERE phase = ?", [$phase]);
+        return (int) $stmt->fetch()['total'];
     }
 
     /**

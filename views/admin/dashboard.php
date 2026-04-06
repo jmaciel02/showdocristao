@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Administrativo - Show do Milhão</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/jpeg" href="/images/show_do_milhao.jpg">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

@@ -44,10 +44,197 @@
 }
 
 body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    line-height: 1.5;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
     color: var(--text-primary);
-    background-color: var(--bg-primary);
+    background-color: #0d1317;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: linear-gradient(180deg, #111a22 0%, #0d1317 100%);
+    color: var(--text-white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(107, 143, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(180deg, #6b8fff 0%, #4267f5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    margin: 0;
+}
+
+.home-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    flex: 1;
+}
+
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, rgba(32, 52, 127, 0.2) 0%, rgba(13, 19, 23, 0) 100%);
+    border: 1px solid rgba(107, 143, 255, 0.1);
+    border-radius: 16px;
+    margin-bottom: 4rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(107, 143, 255, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #f8fbff;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.hero .lead {
+    font-size: 1.25rem;
+    color: #cad5e7;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+.how-to-play {
+    margin-bottom: 4rem;
+}
+
+.how-to-play h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #f8fbff;
+    margin-bottom: 2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.step-card {
+    background: linear-gradient(180deg, #1a2228 0%, #111a22 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid rgba(107, 143, 255, 0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(66, 103, 245, 0.2);
+    border-color: rgba(107, 143, 255, 0.3);
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #466dff 0%, #3058ed 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 auto 1rem;
+    box-shadow: 0 4px 10px rgba(48, 88, 237, 0.4);
+}
+
+.step-card h3 {
+    color: #f8fbff;
+    margin-bottom: 1rem;
+}
+
+.step-card p {
+    color: #cad5e7;
+    font-size: 0.95rem;
+}
+
+.prizes {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(32, 52, 127, 0.2) 0%, rgba(13, 19, 23, 0) 100%);
+    padding: 3rem 2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(107, 143, 255, 0.1);
+}
+
+.prizes h2 {
+    font-size: 2.5rem;
+    color: #f8fbff;
+    margin-bottom: 2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.prize-tiers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.prize-tier {
+    background: linear-gradient(180deg, #1a2228 0%, #111a22 100%);
+    padding: 1.5rem 2.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(107, 143, 255, 0.1);
+    min-width: 200px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.prize-tier:last-child {
+    background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+    border-color: #fde047;
+    transform: scale(1.05);
+}
+
+.prize-tier:last-child h3,
+.prize-tier:last-child .amount {
+    color: #fff8de;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.prize-tier h3 {
+    color: #6b8fff;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.prize-tier .amount {
+    color: #f8fbff;
+    font-size: 2rem;
+    font-weight: 900;
 }
 
 .container {
@@ -55,41 +242,6 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     padding: var(--spacing-md);
-}
-
-header {
-    background-color: var(--primary);
-    color: var(--text-white);
-    padding: var(--spacing-md) 0;
-    box-shadow: var(--shadow-md);
-}
-
-header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-}
-
-nav {
-    display: flex;
-    gap: var(--spacing-md);
-}
-
-nav a {
-    color: var(--text-white);
-    text-decoration: none;
-    padding: var(--spacing-sm) var(--spacing-md);
-    border-radius: var(--radius-md);
-    transition: background-color 0.2s;
-}
-
-nav a:hover {
-    background-color: var(--primary-dark);
 }
 
 main {
@@ -1327,73 +1479,56 @@ body.game-page .answer {
 body.game-page .answer-label {
     padding: 0.85rem 2.8rem 0.85rem 4rem;
     min-height: 68px;
-    background: linear-gradient(90deg, #3358ff 0%, #2f53ef 55%, #2a48c8 100%);
-    border: 2px solid rgba(23, 71, 195, 0.9);
-    box-shadow:
-        inset 0 0 24px rgba(0, 0, 0, 0.42),
-        0 8px 18px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(180deg, #6b8fff 0%, #6288ff 8%, #4f74ff 45%, #4267f5 100%);
+    border: 1px solid rgba(168, 188, 255, 0.22);
+    border-bottom: 1px solid rgba(32, 52, 127, 0.26);
+    box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.06);
     clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
     width: 100%;
 }
 
 body.game-page .answer-number {
-    left: -90px;
-    width: 74px;
-    height: 68px;
-    font-size: 3rem;
+    left: -65px;
+    width: auto;
+    height: auto;
+    font-size: 2.2rem;
     z-index: 999;
+    color: #3d68ff;
+    -webkit-text-fill-color: #3d68ff;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 1px 2px rgba(16, 23, 37, 0.78);
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 900;
 }
 
 body.game-page .answer::before {
-    left: -90px;
-    width: 74px;
+    left: -75px;
+    width: 25px;
     height: 68px;
-    border-width: 3px;
-    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    background: linear-gradient(180deg, #466dff 0%, #3058ed 100%);
+    clip-path: polygon(45% 100%, 45% 0, 100% 100%);
+    border: none;
 }
 
 body.game-page .answer::after {
-    left: -14px;
-    width: 32px;
+    display: none;
 }
 
 body.game-page .answer:nth-child(1)::before,
-body.game-page .answer:nth-child(1)::after,
 body.game-page .answer:nth-child(4)::before,
-body.game-page .answer:nth-child(4)::after {
-    background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
-    border-color: #60a5fa;
+body.game-page .answer:nth-child(2)::before,
+body.game-page .answer:nth-child(3)::before {
+    background: linear-gradient(180deg, #466dff 0%, #3058ed 100%);
+    border: none;
 }
 
 body.game-page .answer:nth-child(1) .answer-number,
+body.game-page .answer:nth-child(2) .answer-number,
+body.game-page .answer:nth-child(3) .answer-number,
 body.game-page .answer:nth-child(4) .answer-number {
-    color: #60a5fa;
-    -webkit-text-fill-color: #60a5fa;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
-}
-
-body.game-page .answer:nth-child(2)::before,
-body.game-page .answer:nth-child(2)::after {
-    background: linear-gradient(135deg, #d97706 0%, #facc15 100%);
-    border-color: #fde047;
-}
-
-body.game-page .answer:nth-child(2) .answer-number {
-    color: #fff6bd;
-    -webkit-text-fill-color: #fff6bd;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
-}
-
-body.game-page .answer:nth-child(3)::before,
-body.game-page .answer:nth-child(3)::after {
-    background: linear-gradient(135deg, #059669 0%, #22c55e 100%);
-    border-color: #4ade80;
-}
-
-body.game-page .answer:nth-child(3) .answer-number {
-    color: #a7f3d0;
-    -webkit-text-fill-color: #a7f3d0;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+    color: #3d68ff;
+    -webkit-text-fill-color: #3d68ff;
+    -webkit-text-stroke: 0;
 }
 
 body.game-page .answer:hover:not(:disabled) .answer-label,

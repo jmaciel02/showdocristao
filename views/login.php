@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Show do Milhão</title>
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="icon" type="image/png" href="/images/favicon.png">
-    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,">
+    <link rel="icon" type="image/jpeg" href="/images/show_do_milhao.jpg">
 </head>
 <body>
     <header>
