@@ -734,6 +734,9 @@ footer .container {
 .table-container {
     overflow-x: auto;
     margin-bottom: var(--spacing-lg);
+    background: linear-gradient(180deg, #1a2228 0%, #111a22 100%);
+    border-radius: 12px;
+    border: 1px solid rgba(107, 143, 255, 0.1);
 }
 
 table {
@@ -744,16 +747,16 @@ table {
 th, td {
     padding: var(--spacing-md);
     text-align: left;
-    border-bottom: 1px solid var(--text-light);
+    border-bottom: 1px solid rgba(107, 143, 255, 0.1);
 }
 
 th {
-    background-color: var(--bg-secondary);
-    font-weight: 600;
+    background-color: rgba(32, 52, 127, 0.2);
+    font-weight: bold;
 }
 
 tr:hover {
-    background-color: var(--bg-secondary);
+    background-color: rgba(32, 52, 127, 0.1);
 }
 
 .text-center {
@@ -845,42 +848,49 @@ tr:hover {
     justify-content: center;
     padding: 0.75rem 1.5rem;
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: bold;
     text-align: center;
     text-decoration: none;
-    border-radius: 0.375rem;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s;
-    background-color: var(--primary);
+    transition: all 0.3s;
+    background: linear-gradient(180deg, #466dff 0%, #3058ed 100%);
     color: var(--text-white);
+    border: 1px solid rgba(168, 188, 255, 0.3);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(48, 88, 237, 0.3);
 }
 
 .button:hover {
-    background-color: var(--primary-dark);
-}
-
-.button:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
+    background: linear-gradient(180deg, #6b8fff 0%, #4267f5 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(48, 88, 237, 0.5);
+    border-color: rgba(168, 188, 255, 0.5);
 }
 
 .button-secondary {
-    background-color: var(--secondary);
-    color: var(--text-primary);
+    background: linear-gradient(180deg, #2a3441 0%, #1a2228 100%);
+    color: #cad5e7;
+    border: 1px solid rgba(107, 143, 255, 0.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .button-secondary:hover {
-    background-color: var(--secondary-dark);
+    background: linear-gradient(180deg, #354252 0%, #212c33 100%);
+    color: #f8fbff;
+    border-color: rgba(107, 143, 255, 0.4);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
 }
 
 .button-danger {
-    background-color: var(--danger);
-    color: var(--text-white);
+    background: linear-gradient(180deg, #e53935 0%, #c62828 100%);
+    border-color: #ff8a80;
+    box-shadow: 0 4px 10px rgba(229, 57, 53, 0.3);
 }
 
 .button-danger:hover {
-    background-color: #dc2626;
+    background: linear-gradient(180deg, #ef5350 0%, #d32f2f 100%);
+    border-color: #ffcdd2;
+    box-shadow: 0 6px 15px rgba(229, 57, 53, 0.5);
 }
 
 .action-buttons {
