@@ -1773,7 +1773,17 @@ body.game-page .button {
     body.game-page .game-container {
         min-height: auto;
         padding: 1.5rem 1rem 2rem;
+        display: flex;
+        flex-direction: column;
     }
+
+    body.game-page .game-logo       { order: 1; }
+    body.game-page .prize-info      { order: 2; }
+    body.game-page .question-container { order: 3; }
+    body.game-page .answers-container  { order: 4; }
+    body.game-page .action-buttons     { order: 5; }
+    body.game-page .help-container     { order: 6; }
+    body.game-page .prize-values       { order: 7; }
 
     body.game-page .game-logo {
         max-width: 260px;
@@ -1805,12 +1815,16 @@ body.game-page .button {
     body.game-page .action-buttons {
         flex-wrap: wrap;
         gap: 0.8rem;
+        margin-top: 1.2rem;
+        margin-bottom: 0;
+        justify-content: center;
     }
 
     body.game-page .action-buttons .button {
-        min-width: 120px;
-        padding: 0.8rem 1.5rem;
-        font-size: 0.95rem;
+        min-width: 140px;
+        flex: 1;
+        padding: 0.9rem 1rem;
+        font-size: 1rem;
     }
 
     body.game-page .question-text {
