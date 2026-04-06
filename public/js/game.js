@@ -1,11 +1,13 @@
 // Configuração dos sons
 const sounds = {
-    background: new Audio('/sounds/background.mp3'),
-    question: new Audio('/sounds/question.mp3'),
-    correct: new Audio('/sounds/correct.mp3'),
-    wrong: new Audio('/sounds/wrong.mp3'),
-    final: new Audio('/sounds/final.mp3'),
-    help: new Audio('/sounds/help.mp3')
+    iniciarJogo: new Audio('/sounds/vamos_iniciar_jogo.mp3'),
+    certoDisso: new Audio('/sounds/você_esta_certo_disso.mp3'),
+    querParar: new Audio('/sounds/voce_quer_mesmo_parar.mp3'),
+    proximaPergunta: new Audio('/sounds/vamos_proxima_pergunta.mp3'),
+    pularPergunta: new Audio('/sounds/vamos_pular_essa_pergunta.mp3'),
+    plateia: new Audio('/sounds/vamos_ver_que_plateia_dizer.mp3'),
+    universitarios: new Audio('/sounds/universitario_tem_a_dizer.mp3'),
+    errou: new Audio('/sounds/voce_errou_que_pena.mp3')
 };
 
 // Configuração do volume e tratamento de erros
@@ -100,6 +102,9 @@ $(document).ready(function() {
         $(this).addClass('selected');
         gameState.selectedAnswer = $(this).data('option');
         $('#confirm-answer').prop('disabled', false);
+        
+        // Tocar som "você está certo disso?"
+        playSound('certoDisso');
     });
 
     // Confirmar resposta
@@ -113,6 +118,7 @@ $(document).ready(function() {
     // Parar o jogo
     $('#stop-game').click(function() {
         $('#stop-prize').text(gameState.currentPrize.toLocaleString('pt-BR'));
+        playSound('querParar');
         $('#stop-game-modal').show();
     });
 
@@ -124,7 +130,8 @@ $(document).ready(function() {
     // Ajuda da plateia
     $('#help-audience').click(function() {
         if (gameState.helpsUsed.audience) return;
-        useAudienceHelp();
+        playSound('plateia');
+        setTimeout(() => useAudienceHelp(), 2500);
     });
 
     // Ajuda das cartas
@@ -136,7 +143,8 @@ $(document).ready(function() {
     // Ajuda dos universitários
     $('#help-university').click(function() {
         if (gameState.helpsUsed.university) return;
-        useUniversityHelp();
+        playSound('universitarios');
+        setTimeout(() => useUniversityHelp(), 2500);
     });
 
     // Eventos dos novos botões
@@ -147,7 +155,8 @@ $(document).ready(function() {
 
     $('#help-skip').click(function() {
         if (gameState.skipsLeft <= 0) return;
-        useSkip();
+        playSound('pularPergunta');
+        setTimeout(() => useSkip(), 2000);
     });
 
     // Fechar modais
@@ -188,13 +197,15 @@ function startGame() {
     };
     $('#skips-left').text(3);
     
-    // Iniciar música de fundo
-    playSound('background');
+    // Tocar som de iniciar jogo
+    playSound('iniciarJogo');
     
     // Atualizar interface
     updatePrizes();
     enableGameControls();
-    loadQuestion(true);
+    
+    // Carregar primeira pergunta após o áudio
+    setTimeout(() => loadQuestion(true), 3000);
 }
 
 function loadQuestion(forceNew = false) {
@@ -292,18 +303,20 @@ function checkAnswer(answer) {
                 // Avançar para próxima fase
                 gameState.phase++;
                 gameState.questionIndex = 0;
-                setTimeout(loadQuestion, 2000);
+                playSound('proximaPergunta');
+                setTimeout(loadQuestion, 2500);
             }
         } else {
             // Avançar para próxima pergunta
             gameState.questionIndex++;
-            setTimeout(loadQuestion, 2000);
+            playSound('proximaPergunta');
+            setTimeout(loadQuestion, 2500);
         }
     } else {
         // Resposta errada
         $selectedAnswer.addClass('wrong');
         $correctAnswer.addClass('reveal-correct');
-        playSound('wrong');
+        playSound('errou');
         
         // Jogador recebe o prêmio garantido
         const finalPrize = gameState.guaranteedPrize;
@@ -311,7 +324,7 @@ function checkAnswer(answer) {
         saveGame(finalPrize, function() {
             setTimeout(() => {
                 showGameOver(`Que pena! Você errou. Seu prêmio final é R$ ${finalPrize.toLocaleString('pt-BR')}`);
-            }, 2000);
+            }, 3000);
         });
     }
 }
@@ -417,7 +430,6 @@ function enableGameControls() {
 function useAudienceHelp() {
     if (!gameState.currentQuestion) return;
     
-    playSound('help');
     gameState.helpsUsed.audience = true;
     $('#help-audience').prop('disabled', true);
     
@@ -469,7 +481,6 @@ function useAudienceHelp() {
 function useCardsHelp() {
     if (!gameState.currentQuestion) return;
     
-    playSound('help');
     gameState.helpsUsed.cards = true;
     $('#help-cards').prop('disabled', true);
     
@@ -487,7 +498,6 @@ function useCardsHelp() {
 function useUniversityHelp() {
     if (!gameState.currentQuestion) return;
     
-    playSound('help');
     gameState.helpsUsed.university = true;
     $('#help-university').prop('disabled', true);
     
@@ -522,7 +532,6 @@ function useUniversityHelp() {
 function useAlexHelp() {
     if (!gameState.currentQuestion) return;
     
-    playSound('help');
     gameState.helpsUsed.alex = true;
     $('#help-alex').prop('disabled', true);
     
@@ -568,7 +577,6 @@ function useAlexHelp() {
 function useSkip() {
     if (gameState.skipsLeft <= 0) return;
     
-    playSound('help');
     gameState.skipsLeft--;
     $('#skips-left').text(gameState.skipsLeft);
     
