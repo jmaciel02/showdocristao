@@ -51,53 +51,48 @@
                         <th>Nome</th>
                         <th>E-mail</th>
                         <th>Tipo</th>
-                        <th>Jogos</th>
-                        <th>Maior Prêmio</th>
+                        <th>Data de Cadastro</th>
                         <th>Ações</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($users as $user): ?>
-                    <tr>
-                        <td><?php echo $user['id']; ?></td>
-                        <td><?php echo htmlspecialchars($user['name']); ?></td>
-                        <td><?php echo htmlspecialchars($user['email']); ?></td>
-                        <td>
-                            <span class="role-badge <?php echo $user['role']; ?>">
-                                <?php echo $user['role'] === 'admin' ? 'Administrador' : 'Usuário'; ?>
-                            </span>
-                        </td>
-                        <td><?php echo $user['total_games']; ?></td>
-                        <td>R$ <?php echo number_format($user['highest_prize'], 2, ',', '.'); ?></td>
-                        <td>
-                            <button class="button button-small edit-user" data-user-id="<?php echo $user['id']; ?>">
-                                Editar
-                            </button>
-                            <?php if ($user['id'] !== $_SESSION['user_id']): ?>
-                            <button class="button button-small button-danger delete-user" data-user-id="<?php echo $user['id']; ?>">
-                                Excluir
-                            </button>
-                            <?php endif; ?>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
+                    <?php if (!empty($users)): ?>
+                        <?php foreach ($users as $user): ?>
+                        <tr data-role="<?php echo $user['role']; ?>">
+                            <td><?php echo $user['id']; ?></td>
+                            <td><?php echo htmlspecialchars($user['name']); ?></td>
+                            <td><?php echo htmlspecialchars($user['email']); ?></td>
+                            <td>
+                                <span class="role-badge <?php echo $user['role']; ?>">
+                                    <?php echo $user['role'] === 'admin' ? 'Administrador' : 'Usuário'; ?>
+                                </span>
+                            </td>
+                            <td><?php echo date('d/m/Y H:i', strtotime($user['created_at'])); ?></td>
+                            <td>
+                                <?php if ($user['id'] !== $_SESSION['user']['id']): ?>
+                                <form method="POST" action="/admin/users/delete" style="display: inline;">
+                                    <input type="hidden" name="id" value="<?php echo $user['id']; ?>">
+                                    <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token']; ?>">
+                                    <button type="submit" class="button button-small button-danger" onclick="return confirm('Tem certeza que deseja excluir este usuário?');">
+                                        Excluir
+                                    </button>
+                                </form>
+                                <?php else: ?>
+                                <span style="color: #a8bcff; font-size: 0.9rem;">Você</span>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: #a8bcff;">Nenhum usuário cadastrado</td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
 
-            <div class="pagination">
-                <?php if ($currentPage > 1): ?>
-                    <a href="?page=<?php echo $currentPage - 1; ?>" class="button button-small">&laquo; Anterior</a>
-                <?php endif; ?>
-                
-                <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-                    <a href="?page=<?php echo $i; ?>" class="button button-small <?php echo $i === $currentPage ? 'active' : ''; ?>">
-                        <?php echo $i; ?>
-                    </a>
-                <?php endfor; ?>
-                
-                <?php if ($currentPage < $totalPages): ?>
-                    <a href="?page=<?php echo $currentPage + 1; ?>" class="button button-small">Próxima &raquo;</a>
-                <?php endif; ?>
+            <div class="admin-actions" style="margin-top: 2rem;">
+                <a href="/admin" class="button button-secondary">Voltar ao Dashboard</a>
             </div>
         </div>
     </main>
@@ -108,6 +103,7 @@
             <h3>Adicionar Usuário</h3>
             <form id="user-form" class="admin-form">
                 <input type="hidden" name="id" id="user-id">
+                <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token']; ?>">
                 
                 <div class="form-group">
                     <label for="user-name">Nome:</label>
@@ -198,10 +194,12 @@
 
             $('#confirm-delete').click(function() {
                 const userId = $(this).data('user-id');
+                const csrfToken = $('input[name="csrf_token"]').val();
                 
                 $.ajax({
                     url: `/admin/users/${userId}`,
                     method: 'DELETE',
+                    data: { csrf_token: csrfToken },
                     success: function() {
                         location.reload();
                     }
