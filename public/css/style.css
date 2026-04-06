@@ -77,6 +77,12 @@ header h1 {
     margin: 0;
 }
 
+.auth-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
 .home-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -802,6 +808,22 @@ tr:hover {
         gap: var(--spacing-md);
     }
     
+    header {
+        padding: 1rem;
+    }
+    
+    .auth-buttons {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        width: 100%;
+    }
+    
+    .auth-buttons .button {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        font-size: 1rem;
+    }
+    
     nav {
         flex-direction: column;
         align-items: center;
@@ -814,6 +836,66 @@ tr:hover {
     .modal-content {
         width: 95%;
         padding: var(--spacing-lg);
+    }
+    
+    /* Home specific improvements */
+    .home-container {
+        padding: 1rem;
+    }
+    
+    .hero {
+        padding: 2rem 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+    
+    .hero .lead {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        align-items: center;
+        width: 100%;
+    }
+    
+    .hero-actions .button,
+    .button-large {
+        width: 100%;
+        max-width: 280px;
+        padding: 1rem 1.5rem;
+        font-size: 1.1rem;
+        min-width: auto;
+    }
+    
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .prizes-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .ranking-table-container {
+        margin: 0 -1rem;
+        padding: 0 1rem;
+    }
+    
+    .ranking-table {
+        min-width: 500px;
+        font-size: 0.9rem;
+    }
+    
+    .ranking-table th,
+    .ranking-table td {
+        padding: 0.8rem 0.5rem;
     }
 }
 
@@ -1068,6 +1150,15 @@ tr:hover {
 
 .ranking-table tr:last-child td {
     border-bottom: none;
+}
+
+.ranking-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ranking-table {
+    min-width: 600px;
 }
 
 .ranking-table tr:hover td {
@@ -1430,6 +1521,40 @@ tr:hover {
     .steps-grid,
     .prizes-grid {
         grid-template-columns: 1fr;
+    }
+    
+    /* Home improvements for smaller screens */
+    .hero {
+        padding: 1.5rem 0.8rem;
+    }
+    
+    .hero h2 {
+        font-size: 1.3rem;
+    }
+    
+    .hero .lead {
+        font-size: 0.95rem;
+    }
+    
+    .hero-actions .button,
+    .button-large {
+        max-width: 250px;
+        padding: 0.9rem 1.2rem;
+        font-size: 1rem;
+    }
+    
+    .ranking-table {
+        min-width: 450px;
+        font-size: 0.85rem;
+    }
+    
+    .ranking-table th,
+    .ranking-table td {
+        padding: 0.6rem 0.4rem;
+    }
+    
+    header h1 {
+        font-size: 1.6rem;
     }
 }
 
