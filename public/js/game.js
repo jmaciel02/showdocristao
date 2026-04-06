@@ -218,7 +218,7 @@ function loadQuestion(forceNew = false) {
         // Preencher alternativas
         const answers = [data.answer1, data.answer2, data.answer3, data.answer4];
         answers.forEach((answer, index) => {
-            $(`.answer[data-option="${index + 1}"]`).text(answer);
+            $(`.answer[data-option="${index + 1}"] .answer-label`).text(answer);
         });
         
         // Resetar seleção
@@ -300,7 +300,7 @@ function checkAnswer(answer) {
     } else {
         // Resposta errada
         $selectedAnswer.addClass('wrong');
-        $correctAnswer.addClass('correct');
+        $correctAnswer.addClass('reveal-correct');
         playSound('wrong');
         
         // Jogador recebe o prêmio garantido

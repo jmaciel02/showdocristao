@@ -32,10 +32,22 @@
                 </div>
                 
                 <div class="answers-container">
-                    <button class="answer" data-option="1">ZODÍACO</button>
-                    <button class="answer" data-option="2">CHINÊS</button>
-                    <button class="answer" data-option="3">INDIANO</button>
-                    <button class="answer" data-option="4">CIGANO</button>
+                    <button class="answer" data-option="1">
+                        <span class="answer-number">1</span>
+                        <span class="answer-label">ZODÍACO</span>
+                    </button>
+                    <button class="answer" data-option="2">
+                        <span class="answer-number">2</span>
+                        <span class="answer-label">CHINÊS</span>
+                    </button>
+                    <button class="answer" data-option="3">
+                        <span class="answer-number">3</span>
+                        <span class="answer-label">INDIANO</span>
+                    </button>
+                    <button class="answer" data-option="4">
+                        <span class="answer-number">4</span>
+                        <span class="answer-label">CIGANO</span>
+                    </button>
                 </div>
 
                 <div class="prize-values">

@@ -111,7 +111,7 @@ INSERT INTO answers (question_id, text, is_correct) VALUES
 (15, 'Rio Nilo', 1),
 (15, 'Rio Amazonas', 0),
 (15, 'Rio Yangtzé', 0),
-(15, 'Rio Mississipi', 0);
+(15, 'Rio Mississippi', 0);
 
 INSERT INTO questions (text, phase) VALUES 
 ('Quem escreveu "O Pequeno Príncipe"?', 2),
@@ -221,7 +221,7 @@ INSERT INTO answers (question_id, text, is_correct) VALUES
 (29, 'Ampere', 0);
 
 INSERT INTO answers (question_id, text, is_correct) VALUES
-(30, 'Pele', 1),
+(30, 'Pelé', 1),
 (30, 'Coração', 0),
 (30, 'Fígado', 0),
 (30, 'Pulmão', 0);
