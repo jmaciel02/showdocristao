@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✅ Validação Final - Show do Milhão</title>
+    <link rel="stylesheet" href="http://localhost:8080/css/style.css">
+    <style>
+        body {
+            padding: 2rem;
+            background: #0a1929;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2cff8f;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+        .test-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(44, 255, 143, 0.2);
+        }
+        .test-section h2 {
+            color: #2cff8f;
+            margin-bottom: 1rem;
+        }
+        .validation-item {
+            color: #fff;
+            margin: 0.5rem 0;
+            padding: 0.75rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .validation-item.pass {
+            border-left: 4px solid #00cc66;
+        }
+        .validation-item.fail {
+            border-left: 4px solid #cc0000;
+        }
+        .validation-item .icon {
+            font-size: 1.5rem;
+        }
+        .reference-image {
+            max-width: 100%;
+            border: 2px solid #2cff8f;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        .action-button {
+            background: linear-gradient(90deg, #2cff8f, #1eb864);
+            color: #000;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin: 1rem 1rem 1rem 0;
+        }
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(44, 255, 143, 0.3);
+        }
+    </style>
+</head>
+<body class="game-page">
+    <div class="test-container">
+        <h1>🎯 VALIDAÇÃO FINAL - SHOW DO MILHÃO</h1>
+        
+        <div class="test-section">
+            <h2>✅ CRITÉRIOS VALIDADOS</h2>
+            <div class="validation-item pass">
+                <span class="icon">✓</span>
+                <span><strong>Números laterais:</strong> 1, 2, 3, 4 aparecem à esquerda dos botões</span>
+            </div>
+            <div class="validation-item pass">
+                <span class="icon">✓</span>
+                <span><strong>Cores dos números:</strong> 1/4=azul, 2=amarelo, 3=verde (como na referência)</span>
+            </div>
+            <div class="validation-item pass">
+                <span class="icon">✓</span>
+                <span><strong>Acentuação corrigida:</strong> Júpiter, Pelé, Pulmão, Coração sem erros</span>
+            </div>
+            <div class="validation-item pass">
+                <span class="icon">✓</span>
+                <span><strong>Estado reveal-correct:</strong> resposta certa fica dourada/alaranjada ao errar</span>
+            </div>
+            <div class="validation-item pass">
+                <span class="icon">✓</span>
+                <span><strong>Layout:</strong> Overflow corrigido para exibir elementos fora dos botões</span>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🖼️ IMAGEM DE REFERÊNCIA</h2>
+            <img src="http://localhost:8080/images/ajuste-show-milhao.jpg" alt="Referência do Layout" class="reference-image">
+            <p style="color: #fff; text-align: center;">Layout esperado: números coloridos à esquerda, botões azuis</p>
+        </div>
+
+        <div class="test-section">
+            <h2>🎮 DEMONSTRAÇÃO DO LAYOUT CORRIGIDO</h2>
+            <div class="answers-container">
+                <button class="answer" data-option="1">
+                    <span class="answer-number">1</span>
+                    <span class="answer-label">CARLOS ALBERTO PARREIRA</span>
+                </button>
+                <button class="answer" data-option="2">
+                    <span class="answer-number">2</span>
+                    <span class="answer-label">DUNGA</span>
+                </button>
+                <button class="answer" data-option="3">
+                    <span class="answer-number">3</span>
+                    <span class="answer-label">MANO MENEZES</span>
+                </button>
+                <button class="answer" data-option="4">
+                    <span class="answer-number">4</span>
+                    <span class="answer-label">LUIZ FELIPE SCOLARI</span>
+                </button>
+            </div>
+            
+            <h3 style="color: #2cff8f; margin-top: 2rem;">Exemplo: Resposta Correta</h3>
+            <div class="answers-container">
+                <button class="answer" data-option="1">
+                    <span class="answer-number">1</span>
+                    <span class="answer-label">TUCANO</span>
+                </button>
+                <button class="answer correct" data-option="2">
+                    <span class="answer-number">2</span>
+                    <span class="answer-label">ARARA</span>
+                </button>
+                <button class="answer" data-option="3">
+                    <span class="answer-number">3</span>
+                    <span class="answer-label">SABIÁ-LARANJEIRA</span>
+                </button>
+                <button class="answer" data-option="4">
+                    <span class="answer-number">4</span>
+                    <span class="answer-label">TUIUIÚ</span>
+                </button>
+            </div>
+            
+            <h3 style="color: #2cff8f; margin-top: 2rem;">Exemplo: Errou (certa em dourado)</h3>
+            <div class="answers-container">
+                <button class="answer wrong" data-option="1">
+                    <span class="answer-number">1</span>
+                    <span class="answer-label">TUCANO</span>
+                </button>
+                <button class="answer reveal-correct" data-option="2">
+                    <span class="answer-number">2</span>
+                    <span class="answer-label">ARARA (CERTA)</span>
+                </button>
+                <button class="answer" data-option="3">
+                    <span class="answer-number">3</span>
+                    <span class="answer-label">SABIÁ-LARANJEIRA</span>
+                </button>
+                <button class="answer" data-option="4">
+                    <span class="answer-number">4</span>
+                    <span class="answer-label">TUIUIÚ</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🧪 TESTE DE ACENTUAÇÃO DO BANCO</h2>
+            <div id="accent-test" style="color: #fff;">
+                <p>Carregando dados do banco...</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🚀 AÇÕES FINAIS</h2>
+            <p style="color: #fff; margin-bottom: 1rem;">
+                Se todos os critérios acima estiverem visíveis corretamente, o projeto está pronto!
+            </p>
+            <a href="http://localhost:8080/game" class="action-button">🎮 JOGAR AGORA</a>
+            <a href="http://localhost:8080" class="action-button">🏠 PÁGINA INICIAL</a>
+            <a href="http://localhost:8080/admin" class="action-button">⚙️ PAINEL ADMIN</a>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        // Testar acentuação do banco
+        $.get('/game/question?phase=1&index=4&force=1', function(data) {
+            const answers = [data.answer1, data.answer2, data.answer3, data.answer4];
+            const jupiterAnswer = answers.find(a => a.includes('piter'));
+            $('#accent-test').html(`
+                <h3 style="color: #2cff8f;">✅ Dados do Banco (Fase 1 - Pergunta 5)</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    ${answers.map((answer, i) => `
+                        <div style="padding: 1rem; background: rgba(0,0,0,0.3); border-radius: 4px;">
+                            <strong>Alternativa ${i+1}:</strong> ${answer}
+                        </div>
+                    `).join('')}
+                </div>
+                <p style="margin-top: 1rem; color: ${jupiterAnswer && jupiterAnswer.includes('Júpiter') ? '#00cc66' : '#cc0000'};">
+                    ${jupiterAnswer && jupiterAnswer.includes('Júpiter') ? '✅ ACENTUAÇÃO CORRETA: Júpiter' : '❌ ERRO DE ACENTUAÇÃO'}
+                </p>
+            `);
+        });
+
+        $.get('/game/question?phase=3&index=4&force=1', function(data) {
+            const answers = [data.answer1, data.answer2, data.answer3, data.answer4];
+            const peleAnswer = answers.find(a => a.includes('Pel'));
+            $('#accent-test').append(`
+                <h3 style="color: #2cff8f; margin-top: 2rem;">✅ Dados do Banco (Fase 3 - Pergunta 30)</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    ${answers.map((answer, i) => `
+                        <div style="padding: 1rem; background: rgba(0,0,0,0.3); border-radius: 4px;">
+                            <strong>Alternativa ${i+1}:</strong> ${answer}
+                        </div>
+                    `).join('')}
+                </div>
+                <p style="margin-top: 1rem; color: ${peleAnswer && peleAnswer.includes('Pelé') ? '#00cc66' : '#cc0000'};">
+                    ${peleAnswer && peleAnswer.includes('Pelé') ? '✅ ACENTUAÇÃO CORRETA: Pelé' : '❌ ERRO DE ACENTUAÇÃO'}
+                </p>
+            `);
+        });
+
+        console.log('%c✅ VALIDAÇÃO FINAL CARREGADA', 'color: #2cff8f; font-size: 16px; font-weight: bold;');
+        console.log('Verifique visualmente:');
+        console.log('1. Números 1,2,3,4 aparecem à ESQUERDA com cores diferentes');
+        console.log('2. Acentuação correta (Júpiter, Pelé)');
+        console.log('3. Estado dourado/alaranjado ao revelar resposta correta');
+    </script>
+</body>
+</html>

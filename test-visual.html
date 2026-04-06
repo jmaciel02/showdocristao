@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Visual - Respostas</title>
+    <link rel="stylesheet" href="http://localhost:8080/css/style.css">
+    <style>
+        body {
+            padding: 2rem;
+            background: #0a1929;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #fff;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .test-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        .test-section h2 {
+            color: #2cff8f;
+            margin-bottom: 1rem;
+        }
+        .validation-item {
+            color: #fff;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+        }
+        .validation-item.pass {
+            border-left: 4px solid #00cc66;
+        }
+        .validation-item.fail {
+            border-left: 4px solid #cc0000;
+        }
+    </style>
+</head>
+<body class="game-page">
+    <div class="test-container">
+        <h1>🎯 Teste Visual - Layout das Respostas</h1>
+        
+        <div class="test-section">
+            <h2>Critérios de Validação</h2>
+            <div class="validation-item pass">✓ Números 1, 2, 3, 4 devem aparecer À ESQUERDA de cada botão</div>
+            <div class="validation-item pass">✓ Número 1 e 4: cor azul claro</div>
+            <div class="validation-item pass">✓ Número 2: cor amarelada</div>
+            <div class="validation-item pass">✓ Número 3: cor verde claro</div>
+            <div class="validation-item pass">✓ Texto das respostas com acentuação correta (ex: Júpiter, Pelé)</div>
+            <div class="validation-item pass">✓ Ao errar: resposta errada fica vermelha, resposta correta fica dourada/alaranjada</div>
+        </div>
+
+        <div class="test-section">
+            <h2>Exemplo: Estado Normal</h2>
+            <div class="answers-container">
+                <button class="answer" data-option="1">
+                    <span class="answer-number">1</span>
+                    <span class="answer-label">CARLOS ALBERTO PARREIRA</span>
+                </button>
+                <button class="answer" data-option="2">
+                    <span class="answer-number">2</span>
+                    <span class="answer-label">DUNGA</span>
+                </button>
+                <button class="answer" data-option="3">
+                    <span class="answer-number">3</span>
+                    <span class="answer-label">MANO MENEZES</span>
+                </button>
+                <button class="answer" data-option="4">
+                    <span class="answer-number">4</span>
+                    <span class="answer-label">LUIZ FELIPE SCOLARI</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Exemplo: Resposta Correta (Acertou)</h2>
+            <div class="answers-container">
+                <button class="answer" data-option="1">
+                    <span class="answer-number">1</span>
+                    <span class="answer-label">TUCANO</span>
+                </button>
+                <button class="answer correct" data-option="2">
+                    <span class="answer-number">2</span>
+                    <span class="answer-label">ARARA</span>
+                </button>
+                <button class="answer" data-option="3">
+                    <span class="answer-number">3</span>
+                    <span class="answer-label">SABIÁ-LARANJEIRA</span>
+                </button>
+                <button class="answer" data-option="4">
+                    <span class="answer-number">4</span>
+                    <span class="answer-label">TUIUIÚ</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Exemplo: Resposta Errada (A correta deve ficar DOURADA/ALARANJADA)</h2>
+            <div class="answers-container">
+                <button class="answer wrong" data-option="1">
+                    <span class="answer-number">1</span>
+                    <span class="answer-label">TUCANO</span>
+                </button>
+                <button class="answer reveal-correct" data-option="2">
+                    <span class="answer-number">2</span>
+                    <span class="answer-label">ARARA (RESPOSTA CERTA)</span>
+                </button>
+                <button class="answer" data-option="3">
+                    <span class="answer-number">3</span>
+                    <span class="answer-label">SABIÁ-LARANJEIRA</span>
+                </button>
+                <button class="answer" data-option="4">
+                    <span class="answer-number">4</span>
+                    <span class="answer-label">TUIUIÚ</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Teste: Acentuação do Banco</h2>
+            <div class="answers-container">
+                <button class="answer" data-option="1">
+                    <span class="answer-number">1</span>
+                    <span class="answer-label" id="test-jupiter">Carregando...</span>
+                </button>
+                <button class="answer" data-option="2">
+                    <span class="answer-number">2</span>
+                    <span class="answer-label" id="test-pele">Carregando...</span>
+                </button>
+                <button class="answer" data-option="3">
+                    <span class="answer-number">3</span>
+                    <span class="answer-label">Pulmão (deve ter til)</span>
+                </button>
+                <button class="answer" data-option="4">
+                    <span class="answer-number">4</span>
+                    <span class="answer-label">Coração (deve ter til)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        // Testar se os dados do banco vêm com acentuação correta
+        $.get('/game/question?phase=1&index=4&force=1', function(data) {
+            // Deve retornar pergunta sobre Júpiter
+            const answers = [data.answer1, data.answer2, data.answer3, data.answer4];
+            const jupiterAnswer = answers.find(a => a.includes('piter'));
+            $('#test-jupiter').text(jupiterAnswer || 'Erro ao carregar');
+        });
+
+        $.get('/game/question?phase=3&index=4&force=1', function(data) {
+            // Deve retornar pergunta sobre Pelé
+            const answers = [data.answer1, data.answer2, data.answer3, data.answer4];
+            const peleAnswer = answers.find(a => a.includes('Pel'));
+            $('#test-pele').text(peleAnswer || 'Erro ao carregar');
+        });
+
+        console.log('%c✓ VALIDAÇÃO VISUAL CARREGADA', 'color: #00cc66; font-size: 16px; font-weight: bold;');
+        console.log('Verifique se:');
+        console.log('1. Os números 1, 2, 3, 4 aparecem À ESQUERDA dos botões');
+        console.log('2. Cada número tem sua cor específica (azul, amarelo, verde)');
+        console.log('3. A resposta correta revelada (ao errar) fica DOURADA/ALARANJADA');
+        console.log('4. Os textos têm acentuação correta (Júpiter, Pelé, etc)');
+    </script>
+</body>
+</html>
