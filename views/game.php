@@ -34,19 +34,19 @@
                 <div class="answers-container">
                     <button class="answer" data-option="1">
                         <span class="answer-number">1</span>
-                        <span class="answer-label">ZODÍACO</span>
+                        <span class="answer-label">Carregando...</span>
                     </button>
                     <button class="answer" data-option="2">
                         <span class="answer-number">2</span>
-                        <span class="answer-label">CHINÊS</span>
+                        <span class="answer-label">Carregando...</span>
                     </button>
                     <button class="answer" data-option="3">
                         <span class="answer-number">3</span>
-                        <span class="answer-label">INDIANO</span>
+                        <span class="answer-label">Carregando...</span>
                     </button>
                     <button class="answer" data-option="4">
                         <span class="answer-number">4</span>
-                        <span class="answer-label">CIGANO</span>
+                        <span class="answer-label">Carregando...</span>
                     </button>
                 </div>
 
