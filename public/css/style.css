@@ -605,8 +605,8 @@ footer .container {
 }
 
 .answer.selected .answer-label {
-    background: linear-gradient(90deg, #0059b3, #004080);
-    border-color: #00ff00;
+    background: linear-gradient(90deg, #c88e16, #a87210);
+    border-color: #ffd700;
 }
 
 .answer.correct .answer-label {
@@ -1724,9 +1724,13 @@ body.game-page .answer:nth-child(4) .answer-number {
     -webkit-text-stroke: 0;
 }
 
-body.game-page .answer:hover:not(:disabled) .answer-label,
-body.game-page .answer.selected .answer-label {
+body.game-page .answer:hover:not(:disabled) .answer-label {
     background: linear-gradient(90deg, #35a9ff 0%, #4f74ff 100%);
+}
+
+body.game-page .answer.selected .answer-label {
+    background: linear-gradient(90deg, #c88e16, #a87210);
+    border-color: #ffd700;
 }
 
 body.game-page .answer:hover:not(:disabled),

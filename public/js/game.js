@@ -239,7 +239,8 @@ function loadQuestion(forceNew = false) {
             return;
         }
         
-        // Tocar som clássico antes de exibir a pergunta
+        // Pausar qualquer som em andamento e tocar o clássico
+        Object.values(sounds).forEach(s => { try { s.pause(); s.currentTime = 0; } catch(e){} });
         playSound('classicoPergunta');
         
         // Esperar o som começar e depois exibir a pergunta
