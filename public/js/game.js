@@ -1,15 +1,14 @@
-// Configuração dos sons com cache busting
-const cacheBuster = new Date().getTime();
+// Configuração dos sons
 const sounds = {
-    iniciarJogo: new Audio(`/sounds/vamos_iniciar_jogo.mp3?v=${cacheBuster}`),
-    certoDisso: new Audio(`/sounds/voce_esta_certo_disso.mp3?v=${cacheBuster}`),
-    querParar: new Audio(`/sounds/voce_quer_mesmo_parar.mp3?v=${cacheBuster}`),
-    proximaPergunta: new Audio(`/sounds/vamos_proxima_pergunta.mp3?v=${cacheBuster}`),
-    pularPergunta: new Audio(`/sounds/vamos_pular_essa_pergunta.mp3?v=${cacheBuster}`),
-    plateia: new Audio(`/sounds/vamos_ver_que_plateia_dizer.mp3?v=${cacheBuster}`),
-    universitarios: new Audio(`/sounds/universitario_tem_a_dizer.mp3?v=${cacheBuster}`),
-    errou: new Audio(`/sounds/voce_errou_que_pena.mp3?v=${cacheBuster}`),
-    classicoPergunta: new Audio(`/sounds/som_classico_do_jogo_antes_da_pergunta.mp3?v=${cacheBuster}`)
+    iniciarJogo: new Audio('/sounds/vamos_iniciar_jogo.mp3'),
+    certoDisso: new Audio('/sounds/voce_esta_certo_disso.mp3'),
+    querParar: new Audio('/sounds/voce_quer_mesmo_parar.mp3'),
+    proximaPergunta: new Audio('/sounds/vamos_proxima_pergunta.mp3'),
+    pularPergunta: new Audio('/sounds/vamos_pular_essa_pergunta.mp3'),
+    plateia: new Audio('/sounds/vamos_ver_que_plateia_dizer.mp3'),
+    universitarios: new Audio('/sounds/universitario_tem_a_dizer.mp3'),
+    errou: new Audio('/sounds/voce_errou_que_pena.mp3'),
+    classicoPergunta: new Audio('/sounds/som_classico_do_jogo_antes_da_pergunta.mp3')
 };
 
 // Configuração do volume e tratamento de erros
