@@ -10,7 +10,7 @@ const sounds = {
     errou: new Audio('/sounds/voce_errou_que_pena.mp3'),
     classicoPergunta: new Audio('/sounds/som_classico_do_jogo_antes_da_pergunta.mp3'),
     // Novos sons adicionados
-    certaResposta: new Audio('/sounds/cert a_resposta.mp3'),
+    certaResposta: new Audio('/sounds/certa_resposta.mp3'),
     fimDeJogo: new Audio('/sounds/fim_de_jogo.mp3'),
     alexIA: new Audio('/sounds/alexia_oque_voce_diz.mp3'),
     cartas: new Audio('/sounds/pediu_ajuda_as_cartas.mp3')
@@ -325,14 +325,16 @@ function checkAnswer(answer) {
                 // Avançar para próxima fase
                 gameState.phase++;
                 gameState.questionIndex = 0;
-                playSound('proximaPergunta');
-                setTimeout(loadQuestion, 2500);
+                // Delay para tocar som da próxima pergunta após o som de acerto
+                setTimeout(() => playSound('proximaPergunta'), 2000);
+                setTimeout(loadQuestion, 4500);
             }
         } else {
             // Avançar para próxima pergunta
             gameState.questionIndex++;
-            playSound('proximaPergunta');
-            setTimeout(loadQuestion, 2500);
+            // Delay para tocar som da próxima pergunta após o som de acerto
+            setTimeout(() => playSound('proximaPergunta'), 2000);
+            setTimeout(loadQuestion, 4500);
         }
     } else {
         // Resposta errada
