@@ -11,7 +11,8 @@ services:
     ports:
       - "8080:80"
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - show-do-milhao-network
     environment:
@@ -24,6 +25,7 @@ services:
     volumes:
       - mysql_persistent_data:/var/lib/mysql
       - ./docker/mysql/my.cnf:/etc/mysql/my.cnf
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
       - mysql_logs:/var/log/mysql
     ports:
       - "3306:3306"
