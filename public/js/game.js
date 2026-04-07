@@ -8,7 +8,12 @@ const sounds = {
     plateia: new Audio('/sounds/vamos_ver_que_plateia_dizer.mp3'),
     universitarios: new Audio('/sounds/universitario_tem_a_dizer.mp3'),
     errou: new Audio('/sounds/voce_errou_que_pena.mp3'),
-    classicoPergunta: new Audio('/sounds/som_classico_do_jogo_antes_da_pergunta.mp3')
+    classicoPergunta: new Audio('/sounds/som_classico_do_jogo_antes_da_pergunta.mp3'),
+    // Novos sons adicionados
+    certaResposta: new Audio('/sounds/cert a_resposta.mp3'),
+    fimDeJogo: new Audio('/sounds/fim_de_jogo.mp3'),
+    alexIA: new Audio('/sounds/alexia_oque_voce_diz.mp3'),
+    cartas: new Audio('/sounds/pediu_ajuda_as_cartas.mp3')
 };
 
 // Verificar suporte a áudio
@@ -290,7 +295,7 @@ function checkAnswer(answer) {
         $selectedAnswer.addClass('correct');
         
         // Tocar som de acerto
-        playSound('proximaPergunta');
+        playSound('certaResposta');
         
         // Atualizar prêmios
         gameState.currentPrize = PRIZES[gameState.phase][gameState.questionIndex];
@@ -310,6 +315,7 @@ function checkAnswer(answer) {
         if (gameState.questionIndex === PRIZES[gameState.phase].length - 1) {
             if (gameState.phase === 4) {
                 // Ganhou o jogo!
+                playSound('fimDeJogo');
                 saveGame(1000000, function() {
                     setTimeout(() => {
                         showGameOver('Parabéns! Você ganhou o MILHÃO!');
@@ -498,6 +504,9 @@ function useCardsHelp() {
     gameState.helpsUsed.cards = true;
     $('#help-cards').prop('disabled', true);
     
+    // Tocar som de cartas
+    playSound('cartas');
+    
     // Eliminar duas respostas erradas
     const correctIndex = gameState.currentQuestion.correct_answer - 1;
     const wrongIndexes = [0,1,2,3].filter(i => i !== correctIndex);
@@ -548,6 +557,9 @@ function useAlexHelp() {
     
     gameState.helpsUsed.alex = true;
     $('#help-alex').prop('disabled', true);
+    
+    // Tocar som da Alex IA
+    playSound('alexIA');
     
     const correctAnswer = gameState.currentQuestion['answer' + gameState.currentQuestion.correct_answer];
     const explanations = {
