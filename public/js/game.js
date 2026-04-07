@@ -7,12 +7,13 @@ const sounds = {
     pularPergunta: new Audio('/sounds/vamos_pular_essa_pergunta.mp3'),
     plateia: new Audio('/sounds/vamos_ver_que_plateia_dizer.mp3'),
     universitarios: new Audio('/sounds/universitario_tem_a_dizer.mp3'),
-    errou: new Audio('/sounds/voce_errou_que_pena.mp3')
+    errou: new Audio('/sounds/voce_errou_que_pena.mp3'),
+    classicoPergunta: new Audio('/sounds/som_classico_do_jogo_antes_da_pergunta.mp3')
 };
 
 // Configuração do volume e tratamento de erros
 Object.values(sounds).forEach(sound => {
-    sound.volume = 0.5;
+    sound.volume = 0.7;
     sound.addEventListener('error', () => {
         console.warn('Arquivo de áudio não encontrado:', sound.src);
     });
@@ -46,9 +47,6 @@ function pauseSound(soundName) {
         console.warn('Erro ao pausar som:', error);
     }
 }
-
-// Loop da música de fundo
-sounds.background.loop = true;
     
 // Estado do jogo
 let gameState = {
@@ -162,7 +160,6 @@ $(document).ready(function() {
     // Fechar modais
     $('.close-modal').click(function() {
         $('.modal').hide();
-        playSound('background');
     });
 
     // Novo jogo
@@ -217,29 +214,27 @@ function loadQuestion(forceNew = false) {
             showGameOver('Erro ao carregar pergunta: ' + data.error);
             return;
         }
-
-        gameState.currentQuestion = data;
         
-        // Tocar som de pergunta
-        playSound('question');
+        // Tocar som clássico antes de exibir a pergunta
+        playSound('classicoPergunta');
         
-        // Atualizar interface
-        $('#question-text').text(data.text);
-        
-        // Preencher alternativas
-        const answers = [data.answer1, data.answer2, data.answer3, data.answer4];
-        answers.forEach((answer, index) => {
-            $(`.answer[data-option="${index + 1}"] .answer-label`).text(answer);
-        });
-        
-        // Resetar seleção
-        $('.answer').removeClass('selected correct wrong reveal-correct')
-            .prop('disabled', false)
-            .css('opacity', '1');
-        $('#confirm-answer').prop('disabled', true);
-        
-        // Atualizar valores de prêmios
-        updatePrizeValues();
+        // Esperar o som começar e depois exibir a pergunta
+        setTimeout(() => {
+            // Atualizar estado
+            gameState.currentQuestion = data;
+            gameState.selectedAnswer = null;
+            
+            // Limpar seleção anterior
+            $('.answer').removeClass('selected correct wrong').prop('disabled', false);
+            $('#confirm-answer').prop('disabled', true);
+            
+            // Exibir pergunta
+            $('#question-text').text(data.text);
+            $('#answer-1').text(data.answer1).data('option', 1);
+            $('#answer-2').text(data.answer2).data('option', 2);
+            $('#answer-3').text(data.answer3).data('option', 3);
+            $('#answer-4').text(data.answer4).data('option', 4);
+        }, 500);
     }).fail(function() {
         showGameOver('Erro ao carregar pergunta. Por favor, tente novamente.');
     });
