@@ -1,3 +1,10 @@
+-- Definir encoding UTF-8 para a importação
+SET NAMES utf8mb4;
+SET CHARACTER SET utf8mb4;
+SET CHARACTER_SET_CONNECTION = utf8mb4;
+SET CHARACTER_SET_CLIENT = utf8mb4;
+SET CHARACTER_SET_RESULTS = utf8mb4;
+
 -- Perguntas Fase 1 (R$ 1.000 - R$ 5.000)
 INSERT INTO questions (text, phase) VALUES 
 ('Qual é o nome dado ao estado da água em forma de gelo?', 1),
