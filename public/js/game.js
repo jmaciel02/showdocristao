@@ -1,7 +1,7 @@
 // Configuração dos sons
 const sounds = {
     iniciarJogo: new Audio('/sounds/vamos_iniciar_jogo.mp3'),
-    certoDisso: new Audio('/sounds/você_esta_certo_disso.mp3'),
+    certoDisso: new Audio('/sounds/voce_esta_certo_disso.mp3'),
     querParar: new Audio('/sounds/voce_quer_mesmo_parar.mp3'),
     proximaPergunta: new Audio('/sounds/vamos_proxima_pergunta.mp3'),
     pularPergunta: new Audio('/sounds/vamos_pular_essa_pergunta.mp3'),
@@ -170,7 +170,6 @@ $(document).ready(function() {
     // Fechar modais
     $('.help-modal-close').click(function() {
         $('.help-modal').hide();
-        playSound('background');
     });
 });
 
@@ -269,7 +268,6 @@ function checkAnswer(answer) {
     if (isCorrect) {
         // Resposta correta
         $selectedAnswer.addClass('correct');
-        playSound('correct');
         
         // Atualizar prêmios
         gameState.currentPrize = PRIZES[gameState.phase][gameState.questionIndex];
@@ -342,7 +340,6 @@ function handleCorrectAnswer() {
     // Verificar se ganhou o jogo
     if (gameState.phase === 4) {
         setTimeout(() => {
-    playSound('final');
             showGameOver('Parabéns! Você ganhou o prêmio máximo de R$ 1.000.000!');
         }, 2000);
         return;
@@ -359,7 +356,6 @@ function handleCorrectAnswer() {
         }
         
         // Carregar próxima pergunta
-        playSound('background');
         loadQuestion();
     }, 2000);
 }
