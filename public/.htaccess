@@ -82,4 +82,12 @@ AddType image/png .png
 AddType image/x-icon .ico
 AddType text/css .css
 AddType application/javascript .js
-AddType audio/mpeg .mp3 
+AddType audio/mpeg .mp3
+
+# Headers específicos para áudio
+<FilesMatch "\.(mp3|wav|ogg)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET"
+    Header set Access-Control-Allow-Headers "Range"
+    Header set Accept-Ranges "bytes"
+</FilesMatch> 
