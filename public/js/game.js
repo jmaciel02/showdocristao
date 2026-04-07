@@ -11,6 +11,15 @@ const sounds = {
     classicoPergunta: new Audio('/sounds/som_classico_do_jogo_antes_da_pergunta.mp3')
 };
 
+// Verificar suporte a áudio
+let audioSupported = false;
+try {
+    const testAudio = new Audio();
+    audioSupported = !!testAudio.canPlayType && testAudio.canPlayType('audio/mpeg') !== '';
+} catch (e) {
+    console.warn('Áudio não suportado neste navegador');
+}
+
 // Configuração do volume e tratamento de erros
 Object.values(sounds).forEach(sound => {
     sound.volume = 0.7;
@@ -21,18 +30,29 @@ Object.values(sounds).forEach(sound => {
 
 // Função auxiliar para tocar som com tratamento de erro
 function playSound(soundName) {
+    if (!audioSupported) {
+        console.log('Áudio não suportado, ignorando som:', soundName);
+        return;
+    }
+    
     try {
         const sound = sounds[soundName];
-        if (sound && sound.play) {
-            const playPromise = sound.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(error => {
-                    console.warn('Erro ao tocar som:', error);
-                });
-            }
+        if (!sound) {
+            console.warn('Som não encontrado:', soundName);
+            return;
+        }
+        
+        // Resetar o áudio para o início
+        sound.currentTime = 0;
+        
+        const playPromise = sound.play();
+        if (playPromise !== undefined) {
+            playPromise.catch(error => {
+                console.warn('Erro ao tocar som:', soundName, error.message);
+            });
         }
     } catch (error) {
-        console.warn('Erro ao tocar som:', error);
+        console.warn('Erro ao tocar som:', soundName, error.message);
     }
 }
 
