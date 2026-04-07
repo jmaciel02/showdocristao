@@ -269,6 +269,9 @@ function checkAnswer(answer) {
         // Resposta correta
         $selectedAnswer.addClass('correct');
         
+        // Tocar som de acerto
+        playSound('proximaPergunta');
+        
         // Atualizar prêmios
         gameState.currentPrize = PRIZES[gameState.phase][gameState.questionIndex];
         
