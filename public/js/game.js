@@ -229,10 +229,10 @@ function loadQuestion(forceNew = false) {
             
             // Exibir pergunta
             $('#question-text').text(data.text);
-            $('#answer-1').text(data.answer1).data('option', 1);
-            $('#answer-2').text(data.answer2).data('option', 2);
-            $('#answer-3').text(data.answer3).data('option', 3);
-            $('#answer-4').text(data.answer4).data('option', 4);
+            $('.answer[data-option="1"] .answer-label').text(data.answer1);
+            $('.answer[data-option="2"] .answer-label').text(data.answer2);
+            $('.answer[data-option="3"] .answer-label').text(data.answer3);
+            $('.answer[data-option="4"] .answer-label').text(data.answer4);
         }, 500);
     }).fail(function() {
         showGameOver('Erro ao carregar pergunta. Por favor, tente novamente.');
