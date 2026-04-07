@@ -158,13 +158,6 @@
         </div>
     </div>
 
-    <audio id="background-music" src="/sounds/background.mp3" loop></audio>
-    <audio id="question-sound" src="/sounds/question.mp3"></audio>
-    <audio id="correct-sound" src="/sounds/correct.mp3"></audio>
-    <audio id="wrong-sound" src="/sounds/wrong.mp3"></audio>
-    <audio id="final-sound" src="/sounds/final.mp3"></audio>
-    <audio id="help-sound" src="/sounds/help.mp3"></audio>
-
     <script>
         const CSRF_TOKEN = '<?php echo htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES); ?>';
     </script>
