@@ -249,8 +249,8 @@ function loadQuestion(forceNew = false) {
             gameState.currentQuestion = data;
             gameState.selectedAnswer = null;
             
-            // Limpar seleção anterior
-            $('.answer').removeClass('selected correct wrong').prop('disabled', false);
+            // Limpar seleção anterior e resetar estilos inline (ex: opacity das cartas)
+            $('.answer').removeClass('selected correct wrong').prop('disabled', false).css('opacity', '');
             $('#confirm-answer').prop('disabled', true);
             
             // Exibir pergunta
