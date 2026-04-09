@@ -223,6 +223,7 @@ function startGame() {
     
     // Atualizar interface
     updatePrizes();
+    updatePrizeValues(); // Atualizar valores de errar/parar/acertar
     enableGameControls();
     
     // Carregar primeira pergunta após o áudio
@@ -259,6 +260,9 @@ function loadQuestion(forceNew = false) {
             $('.answer[data-option="2"] .answer-label').text(data.answer2);
             $('.answer[data-option="3"] .answer-label').text(data.answer3);
             $('.answer[data-option="4"] .answer-label').text(data.answer4);
+            
+            // Atualizar valores dinâmicos de errar/parar/acertar
+            updatePrizeValues();
         }, 500);
     }).fail(function() {
         showGameOver('Erro ao carregar pergunta. Por favor, tente novamente.');
@@ -311,6 +315,7 @@ function checkAnswer(answer) {
         }
         
         updatePrizes();
+        updatePrizeValues(); // Atualizar valores de errar/parar/acertar
         
         // Verificar se completou a fase atual
         if (gameState.questionIndex === PRIZES[gameState.phase].length - 1) {
