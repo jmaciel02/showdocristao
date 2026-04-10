@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Show do Milhão</title>
+    <title>Show do Cristão</title>
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="icon" type="image/jpeg" href="/images/show_do_milhao.jpg">
+    <link rel="icon" type="image/png" href="/images/show_do_cristao.png">
 </head>
 <body>
     <header>
-        <h1>Show do Milhão</h1>
+        <h1>Show do Cristão</h1>
         <div class="auth-buttons">
             <a href="/login" class="button">Entrar</a>
             <a href="/register" class="button button-secondary">Registrar</a>
@@ -21,8 +21,8 @@
             <section class="hero">
                 <h2>Teste seus conhecimentos e ganhe 1 milhão!</h2>
                 <p class="lead">
-                    Participe do mais famoso quiz de perguntas e respostas do Brasil.
-                    Responda corretamente a todas as perguntas e ganhe o prêmio máximo!
+                    Teste seus conhecimentos bíblicos no quiz cristão mais divertido!
+                    Responda corretamente todas as perguntas sobre a Bíblia e a fé cristã.
                 </p>
                 <div class="hero-actions">
                     <a href="/register" class="button button-large">Começar a Jogar</a>
@@ -138,8 +138,8 @@
             <div class="footer-section">
                 <h3>Sobre o Jogo</h3>
                 <p>
-                    Show do Milhão é um jogo de perguntas e respostas baseado no famoso programa de TV brasileiro.
-                    Teste seus conhecimentos em diversas áreas e divirta-se!
+                    Show do Cristão é um jogo de perguntas e respostas bíblicas para testar seus conhecimentos
+                    sobre a Palavra de Deus. Aprenda se divertindo!
                 </p>
             </div>
             
@@ -156,14 +156,14 @@
             <div class="footer-section">
                 <h3>Contato</h3>
                 <ul>
-                    <li>Email: contato@showdomilhao.com</li>
+                    <li>Email: contato@showdocristao.com</li>
                     <li>Telefone: (11) 1234-5678</li>
                 </ul>
             </div>
         </div>
         
         <div class="footer-bottom">
-            <p>&copy; 2024 Show do Milhão - Todos os direitos reservados</p>
+            <p>&copy; 2024 Show do Cristão - Todos os direitos reservados</p>
         </div>
     </footer>
 </body>

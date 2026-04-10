@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ranking - Show do Milhão</title>
+    <title>Ranking - Show do Cristão</title>
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="icon" type="image/jpeg" href="/images/show_do_milhao.jpg">
+    <link rel="icon" type="image/png" href="/images/show_do_cristao.png">
 </head>
 <body>
     <header>
         <div class="container">
-            <h1>Show do Milhão</h1>
+            <h1>Show do Cristão</h1>
             <div class="user-info">
                 <?php if (isset($_SESSION['user_name'])): ?>
                     <span>Jogador: <?php echo htmlspecialchars($_SESSION['user_name']); ?></span>
@@ -25,7 +25,7 @@
     
     <main>
         <div class="container">
-            <img src="/images/show_do_milhao.jpg" alt="Show do Milhão" class="game-logo">
+            <img src="/images/show_do_cristao.png" alt="Show do Cristão" class="game-logo">
             
             <div class="ranking-container">
                 <h2>Ranking dos Melhores Jogadores</h2>

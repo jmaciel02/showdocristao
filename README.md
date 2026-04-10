@@ -1,6 +1,6 @@
-# Show do Milhão
+# Show do Cristão
 
-Uma implementação do famoso jogo Show do Milhão em PHP, inspirado no programa de TV apresentado por Silvio Santos.
+Um jogo de perguntas e respostas bíblicas em PHP. Teste seus conhecimentos sobre a Bíblia e divirta-se aprendendo!
 
 ## Tecnologias Utilizadas
 
@@ -19,7 +19,7 @@ Uma implementação do famoso jogo Show do Milhão em PHP, inspirado no programa
 
 1. Clone o repositório:
 ```bash
-git clone https://github.com/seu-usuario/show-do-milhao.git
+git clone https://github.com/jmaciel02/showdocristao.git
 cd show-do-milhao
 ```
 
@@ -40,7 +40,7 @@ docker-compose exec php composer install
 
 5. Importe o banco de dados:
 ```bash
-docker-compose exec mysql mysql -uuser -ppassword show_do_milhao < database/schema.sql
+docker-compose exec mysql mysql -uuser -ppassword show_do_cristao < database/schema.sql
 ```
 
 ## Estrutura do Projeto
@@ -69,7 +69,7 @@ docker-compose exec mysql mysql -uuser -ppassword show_do_milhao < database/sche
   - Cartas
   - Pulos
   - Alex (IA)
-- Sons e efeitos visuais do programa original
+- Perguntas bíblicas de diversos níveis de dificuldade
 
 ### Painel Administrativo
 - Gerenciamento de usuários
@@ -126,5 +126,5 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 
 ## Créditos
 
-- Sons e efeitos visuais: SBT/Show do Milhão
-- Inspiração: Programa Show do Milhão apresentado por Silvio Santos 
+- Inspiração: Show do Milhão (formato de quiz de perguntas e respostas)
+- Propósito: Edificação e aprendizado bíblico 

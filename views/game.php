@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Show do Milhão</title>
+    <title>Show do Cristão</title>
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="icon" type="image/jpeg" href="/images/show_do_milhao.jpg">
+    <link rel="icon" type="image/png" href="/images/show_do_cristao.png">
 </head>
 <body class="game-page">
     <header>
@@ -20,7 +20,7 @@
     <main>
         <div class="container">
             <div class="game-container">
-                <img src="/images/show_do_milhao.jpg" alt="Show do Milhão" class="game-logo">
+                <img src="/images/show_do_cristao.png" alt="Show do Cristão" class="game-logo">
                 
                 <div class="prize-info">
                     <h2>Prêmio Atual: R$ <span id="current-prize">0</span></h2>

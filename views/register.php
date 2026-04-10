@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro - Show do Milhão</title>
+    <title>Registro - Show do Cristão</title>
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="icon" type="image/jpeg" href="/images/show_do_milhao.jpg">
+    <link rel="icon" type="image/png" href="/images/show_do_cristao.png">
 </head>
 <body>
     <header>
-        <h1>Show do Milhão</h1>
+        <h1>Show do Cristão</h1>
     </header>
     
     <main>
@@ -49,7 +49,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2024 Show do Milhão - Todos os direitos reservados</p>
+        <p>&copy; 2024 Show do Cristão - Todos os direitos reservados</p>
     </footer>
 </body>
 </html> 

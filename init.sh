@@ -41,11 +41,11 @@ sleep 10
 
 # Importar schema do banco de dados
 echo -e "${YELLOW}Importando schema do banco de dados...${NC}"
-docker-compose exec mysql mysql -uuser -ppassword show_do_milhao < database/schema.sql
+docker-compose exec mysql mysql -uuser -ppassword show_do_cristao < database/schema.sql
 
 # Importar perguntas
 echo -e "${YELLOW}Importando perguntas...${NC}"
-docker-compose exec mysql mysql -uuser -ppassword show_do_milhao < database/questions.sql
+docker-compose exec mysql mysql -uuser -ppassword show_do_cristao < database/questions_cristao.sql
 
 # Configurar permissões
 echo -e "${YELLOW}Configurando permissões...${NC}"

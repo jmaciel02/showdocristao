@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Administrativo - Show do Milhão</title>
+    <title>Dashboard Administrativo - Show do Cristão</title>
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="icon" type="image/jpeg" href="/images/show_do_milhao.jpg">
+    <link rel="icon" type="image/png" href="/images/show_do_cristao.png">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -13,7 +13,7 @@
 </head>
 <body>
     <header>
-        <h1>Show do Milhão</h1>
+        <h1>Show do Cristão</h1>
         <div class="user-info">
             <span>Administrador: <?php echo htmlspecialchars($_SESSION['user_name']); ?></span>
             <a href="/logout" class="button button-secondary">Sair</a>

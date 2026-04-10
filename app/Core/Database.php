@@ -18,7 +18,7 @@ class Database
     {
         $host = $_ENV['DB_HOST'] ?? 'mysql';
         $port = $_ENV['DB_PORT'] ?? '3306';
-        $database = $_ENV['DB_DATABASE'] ?? 'show_do_milhao';
+        $database = $_ENV['DB_DATABASE'] ?? 'show_do_cristao';
         $username = $_ENV['DB_USERNAME'] ?? 'user';
         $password = $_ENV['DB_PASSWORD'] ?? 'password';
 

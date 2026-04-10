@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerenciar Usuários - Show do Milhão</title>
+    <title>Gerenciar Usuários - Show do Cristão</title>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,">
@@ -11,7 +11,7 @@
 </head>
 <body>
     <header>
-        <h1>Show do Milhão</h1>
+        <h1>Show do Cristão</h1>
         <div class="user-info">
             <span>Administrador: <?php echo htmlspecialchars($_SESSION['user_name']); ?></span>
             <a href="/logout" class="button button-secondary">Sair</a>
